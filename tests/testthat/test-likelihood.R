@@ -35,7 +35,7 @@ feature_matrix <- function(feats, n) {
 
 
 test_that("logLik(df, nobs) and AIC/BIC definitions hold", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     dat <- mk_likelihood_data()
     p   <- mk_parts(dat)
     fit <- maxent_fit(p$fs, optimizer = "newton")
@@ -53,7 +53,7 @@ test_that("logLik(df, nobs) and AIC/BIC definitions hold", {
 
 
 test_that("relaxed refit matches the Poisson GLM oracle", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     dat <- mk_likelihood_data()
     p   <- mk_parts(dat)
     fit <- maxent_fit(p$fs, optimizer = "newton")
@@ -83,7 +83,7 @@ test_that("relaxed refit matches the Poisson GLM oracle", {
 
 
 test_that("refit matches glm with bias offset", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     dat <- mk_likelihood_data()
     bw  <- runif(dat$n, 0.5, 2.0)
     p   <- mk_parts(dat, bias_weights = bw)
@@ -107,7 +107,7 @@ test_that("refit matches glm with bias offset", {
 
 
 test_that("maxent_compare ranks and computes correctly", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     dat <- mk_likelihood_data()
     p1  <- mk_parts(dat, types = "linear")
     p2  <- mk_parts(dat, types = c("linear", "quadratic"))
@@ -135,7 +135,7 @@ test_that("maxent_compare ranks and computes correctly", {
 
 
 test_that("maxent_set_lambdas restores the penalized state", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     dat <- mk_likelihood_data()
     p   <- mk_parts(dat)
     fit <- maxent_fit(p$fs, optimizer = "newton")
@@ -162,7 +162,7 @@ mk_separator <- function(n_bg = 2000L, n_occ = 150L, seed = 42L) {
 }
 
 test_that("separation is detected and flagged", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     sep <- mk_separator()
     fit <- maxent_fit(sep$fs, optimizer = "newton",
                       beta_multiplier = 0.05, max_iter = 200L)
@@ -189,7 +189,7 @@ test_that("separation is detected and flagged", {
 })
 
 test_that("well-conditioned fixtures are not flagged", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     dat <- mk_likelihood_data()
     p   <- mk_parts(dat)
     fit <- maxent_fit(p$fs, optimizer = "newton")
@@ -210,7 +210,7 @@ test_that("well-conditioned fixtures are not flagged", {
 })
 
 test_that("refit reports the fit that matches the state of the space", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     dat <- mk_likelihood_data()
     p   <- mk_parts(dat)
     fit <- maxent_fit(p$fs, optimizer = "newton")

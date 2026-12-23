@@ -10,7 +10,7 @@ mk_space <- function(env, occ_idx, types = "linear", ...) {
 }
 
 test_that("refit df equals the information-matrix rank everywhere", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     # duplicated variables -> rank-deficient active set: nnz != rank, and
     # logLik()/AIC()/maxent_compare()/maxent_path() must agree on rank.
     set.seed(11)
@@ -32,7 +32,7 @@ test_that("refit df equals the information-matrix rank everywhere", {
 })
 
 test_that("maxent_compare rejects fits from different experiments", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     set.seed(41)
     d1 <- list(a = runif(400), b = runif(400))
     o1 <- sample.int(400, 30) - 1L
@@ -51,7 +51,7 @@ test_that("maxent_compare rejects fits from different experiments", {
 })
 
 test_that("bias_weights reject NaN, Inf and all-zero", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     set.seed(7)
     env <- list(a = runif(200), b = runif(200))
     occ <- sample.int(200, 20) - 1L
@@ -73,7 +73,7 @@ test_that("bias_weights reject NaN, Inf and all-zero", {
 })
 
 test_that("experiment_key distinguishes support, presences and bias", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     set.seed(9)
     env <- list(a = runif(300), b = runif(300))
     occ <- sample.int(300, 25) - 1L

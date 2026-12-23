@@ -1,4 +1,4 @@
 library(testthat)
-library(xmaxent)
+library(xmaxentcpp)
 
-test_check("xmaxent")
+test_check("xmaxentcpp")

@@ -135,8 +135,8 @@ export(maxent_predict)
 export(maxent_predict_env)
 export(maxent_predict_model)
 export(maxent_print_results)
-export(maxent_profile)
 export(maxent_product_feature)
+export(maxent_profile)
 export(maxent_project_cloglog)
 export(maxent_project_logistic)
 export(maxent_project_raw)
@@ -178,12 +178,8 @@ export(project_raw_deprecated)
 export(sample_get_feature)
 export(sample_set_feature)
 importFrom(Rcpp,sourceCpp)
-importFrom(methods,
-  slot,
-  slotNames
-)
-importFrom(stats,
-  logLik,
-  nobs
-)
-useDynLib(xmaxent, .registration = TRUE)
+importFrom(methods,slot)
+importFrom(methods,slotNames)
+importFrom(stats,logLik)
+importFrom(stats,nobs)
+useDynLib(xmaxentcpp, .registration = TRUE)

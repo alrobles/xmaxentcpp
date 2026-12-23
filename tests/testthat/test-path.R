@@ -19,7 +19,7 @@ mk_path_parts <- function(dat, ...) {
 
 
 test_that("IC columns match the formulas and selection is argmin", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     dat <- mk_path_data()
     p   <- mk_path_parts(dat)
     path <- maxent_path(p$fs, betas = c(4, 1, 0.25, 0.0625),
@@ -55,7 +55,7 @@ test_that("IC columns match the formulas and selection is argmin", {
 
 
 test_that("warm start matches cold fits", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     dat <- mk_path_data()
     p   <- mk_path_parts(dat)
     bs  <- c(2, 0.5)
@@ -81,7 +81,7 @@ test_that("warm start matches cold fits", {
 
 
 test_that("maxent_path_select restores the row's lambdas", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     dat <- mk_path_data()
     p   <- mk_path_parts(dat)
     path <- maxent_path(p$fs, betas = c(4, 1, 0.25), optimizer = "newton",
@@ -100,7 +100,7 @@ test_that("maxent_path_select restores the row's lambdas", {
 
 
 test_that("separated rows are never selected", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     set.seed(42)
     n_bg <- 2000L
     n_occ <- 150L
@@ -126,7 +126,7 @@ test_that("separated rows are never selected", {
 
 
 test_that("huge beta gives the empty active set / uniform model", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     dat <- mk_path_data()
     p   <- mk_path_parts(dat)
     path <- maxent_path(p$fs, betas = c(1e4, 1), optimizer = "newton",
@@ -140,7 +140,7 @@ test_that("huge beta gives the empty active set / uniform model", {
 
 
 test_that("penalized type and sequential optimizer work", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     dat <- mk_path_data()
     p   <- mk_path_parts(dat)
     path <- maxent_path(p$fs, betas = c(4, 0.5), optimizer = "sequential",
@@ -151,7 +151,7 @@ test_that("penalized type and sequential optimizer work", {
 })
 
 test_that("refits stay aligned with rows after empty-model rows", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     dat <- mk_path_data()
     p   <- mk_path_parts(dat)
     path <- maxent_path(p$fs, betas = c(1e4, 1, 0.5), optimizer = "newton",
@@ -167,7 +167,7 @@ test_that("refits stay aligned with rows after empty-model rows", {
 })
 
 test_that("the intercept-only row is selectable with a distinct status", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     dat <- mk_path_data()
     p   <- mk_path_parts(dat)
     # a path whose only eligible rows are the uniform ones: the null model
@@ -194,7 +194,7 @@ test_that("the intercept-only row is selectable with a distinct status", {
 })
 
 test_that("the null model wins when the criterion favors it", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     # pure-noise presences: in this seed the df = 0 row is the AICc argmin.
     # Before the fix it could never be selected (a strictly worse model was
     # returned instead).

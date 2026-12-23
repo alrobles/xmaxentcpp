@@ -1,6 +1,6 @@
 ## Helpers to build a minimal trained model for output tests
 .make_test_model <- function() {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     dim_obj <- maxent_dimension(nrows = 4, ncols = 4, xll = 0, yll = 0,
                                 cellsize = 1)
     g0 <- maxent_grid(dim_obj, "env0")
@@ -38,7 +38,7 @@
 ## ---- Prediction PNG ---------------------------------------------------------
 
 test_that("maxent_write_prediction_png creates a non-empty file", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     m <- .make_test_model()
     pred <- maxent_project_cloglog(m$model, list(m$g0, m$g1),
                                    c("env0", "env1"))
@@ -50,7 +50,7 @@ test_that("maxent_write_prediction_png creates a non-empty file", {
 })
 
 test_that("maxent_write_prediction_png with presence points", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     m <- .make_test_model()
     pred <- maxent_project_cloglog(m$model, list(m$g0, m$g1),
                                    c("env0", "env1"))
@@ -64,7 +64,7 @@ test_that("maxent_write_prediction_png with presence points", {
 })
 
 test_that("maxent_write_prediction_png modes work", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     m <- .make_test_model()
     pred <- maxent_project_cloglog(m$model, list(m$g0, m$g1),
                                    c("env0", "env1"))
@@ -80,7 +80,7 @@ test_that("maxent_write_prediction_png modes work", {
 ## ---- Omission CSV -----------------------------------------------------------
 
 test_that("maxent_write_omission_csv creates CSV with correct columns", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     m   <- .make_test_model()
     out_dir <- file.path(tempdir(), "maxent_test_omit")
     on.exit(unlink(out_dir, recursive = TRUE), add = TRUE)
@@ -101,7 +101,7 @@ test_that("maxent_write_omission_csv creates CSV with correct columns", {
 ## ---- Sample Predictions CSV -------------------------------------------------
 
 test_that("maxent_write_sample_predictions creates CSV with correct shape", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     m   <- .make_test_model()
     out_dir <- file.path(tempdir(), "maxent_test_sp")
     on.exit(unlink(out_dir, recursive = TRUE), add = TRUE)
@@ -121,7 +121,7 @@ test_that("maxent_write_sample_predictions creates CSV with correct shape", {
 })
 
 test_that("maxent_write_sample_predictions includes test rows when provided", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     m   <- .make_test_model()
     out_dir <- file.path(tempdir(), "maxent_test_sp2")
     on.exit(unlink(out_dir, recursive = TRUE), add = TRUE)
@@ -140,7 +140,7 @@ test_that("maxent_write_sample_predictions includes test rows when provided", {
 ## ---- maxentResults.csv ------------------------------------------------------
 
 test_that("maxent_append_results_csv creates file on first call", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     m   <- .make_test_model()
     contrib  <- maxent_percent_contribution(m$model, c("env0", "env1"))
     perm_imp <- maxent_permutation_importance(
@@ -168,7 +168,7 @@ test_that("maxent_append_results_csv creates file on first call", {
 })
 
 test_that("maxent_append_results_csv appends second row without duplicating header", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     m   <- .make_test_model()
     contrib  <- maxent_percent_contribution(m$model, c("env0", "env1"))
     perm_imp <- maxent_permutation_importance(

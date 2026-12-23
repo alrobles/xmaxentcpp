@@ -1,4 +1,4 @@
-#' @useDynLib xmaxent, .registration = TRUE
+#' @useDynLib xmaxentcpp, .registration = TRUE
 #' @importFrom Rcpp sourceCpp
 NULL
 

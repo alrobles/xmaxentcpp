@@ -19,7 +19,7 @@ mk_gl_parts <- function(dat, types = c("linear", "quadratic", "hinge"),
 
 
 test_that("bspline/nspline features match splines::bs / splines::ns", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     dat <- mk_gl_data()
     K <- 5L
     feats <- maxent_generate_features(
@@ -51,12 +51,12 @@ test_that("bspline/nspline features match splines::bs / splines::ns", {
 
 
 test_that("group KKT conditions hold at the newton solution", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     dat <- mk_gl_data()
     p   <- mk_gl_parts(dat)
     fit <- maxent_fit(p$fs, optimizer = "newton", penalty = "group",
                       gradient_tolerance = 1e-10)
-    meta <- xmaxent:::maxent_feature_meta_cpp(p$fs)
+    meta <- xmaxentcpp:::maxent_feature_meta_cpp(p$fs)
     grp  <- ifelse(meta$type == "product" | meta$sign_constraint != 0,
                    NA_integer_, meta$var_index + 1L)
 
@@ -98,7 +98,7 @@ test_that("group KKT conditions hold at the newton solution", {
 
 
 test_that("explicit singleton groups equal the lasso fit", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     dat <- mk_gl_data()
     p   <- mk_gl_parts(dat)
     fl  <- maxent_fit(p$fs, optimizer = "newton",
@@ -113,7 +113,7 @@ test_that("explicit singleton groups equal the lasso fit", {
 
 
 test_that("lasso on spline features and groups on other backends error", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     dat <- mk_gl_data()
     p   <- mk_gl_parts(dat, types = "bspline")
     expect_error(maxent_fit(p$fs, optimizer = "newton",
@@ -131,7 +131,7 @@ test_that("lasso on spline features and groups on other backends error", {
 
 
 test_that("maxent_path forwards penalty='group' and selects", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     dat <- mk_gl_data()
     p   <- mk_gl_parts(dat, types = "nspline", n_spline_knots = 4L)
     path <- maxent_path(p$fs, betas = c(4, 1, 0.25),
@@ -143,7 +143,7 @@ test_that("maxent_path forwards penalty='group' and selects", {
     expect_equal(maxent_loglik(p$fs),
                  path$table$loglik[path$selected], tolerance = 1e-8)
     # zero groups are exactly zero vectors
-    meta <- xmaxent:::maxent_feature_meta_cpp(p$fs)
+    meta <- xmaxentcpp:::maxent_feature_meta_cpp(p$fs)
     for (v in unique(meta$var_index)) {
         mem <- which(meta$var_index == v)
         expect_true(all(fit$lambdas[mem] != 0) ||

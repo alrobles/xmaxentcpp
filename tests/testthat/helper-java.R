@@ -10,7 +10,7 @@
 # ---------------------------------------------------------------------------
 
 .java_jar_path <- function() {
-    system.file("java", "maxent_mini.jar", package = "xmaxent")
+    system.file("java", "maxent_mini.jar", package = "xmaxentcpp")
 }
 
 # Minimum Java major version the reference JAR can be loaded with.
@@ -100,7 +100,7 @@ tiny_1var_data <- function() {
 # Two-variable dataset from inst/extdata/test_data.csv (70 points).
 # Returns NULL (and emits a skip) when the file is not found.
 twovar_data <- function() {
-    csv_path <- system.file("extdata", "test_data.csv", package = "xmaxent")
+    csv_path <- system.file("extdata", "test_data.csv", package = "xmaxentcpp")
     if (!nzchar(csv_path) || !file.exists(csv_path))
         testthat::skip("test_data.csv not found in inst/extdata/")
 
@@ -394,7 +394,7 @@ asym_fixture <- function() {
 # beta_multiplier = 0.8 (Runner.java schedule for n=10, quadratic=true).
 asym_java_golden_lq <- function() {
     path <- system.file("extdata", "golden", "asym", "trajectory_java_lq.csv",
-                        package = "xmaxent")
+                        package = "xmaxentcpp")
     if (nzchar(path) && file.exists(path)) {
         return(read.csv(path))
     }
@@ -431,7 +431,7 @@ asym_java_golden_lq <- function() {
 # beta_multiplier = 1.6 (Runner.java schedule for n=10, product=true).
 asym_java_golden_lqp <- function() {
     path <- system.file("extdata", "golden", "asym", "trajectory_java_lqp.csv",
-                        package = "xmaxent")
+                        package = "xmaxentcpp")
     if (nzchar(path) && file.exists(path)) {
         return(read.csv(path))
     }
@@ -505,7 +505,7 @@ build_java_trajectory_asym_lqp <- function(
 # test_sequential.cpp (kJavaGolden array).
 asym_java_golden <- function() {
     path <- system.file("extdata", "golden", "asym", "trajectory_java.csv",
-                        package = "xmaxent")
+                        package = "xmaxentcpp")
     if (nzchar(path) && file.exists(path)) {
         return(read.csv(path))
     }

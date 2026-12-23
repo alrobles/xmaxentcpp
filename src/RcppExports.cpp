@@ -13,7 +13,7 @@ Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 
 // maxent_featured_space_create
 SEXP maxent_featured_space_create(int num_points, IntegerVector sample_indices, List feature_ptrs, NumericVector bias_weights);
-RcppExport SEXP _xmaxent_maxent_featured_space_create(SEXP num_pointsSEXP, SEXP sample_indicesSEXP, SEXP feature_ptrsSEXP, SEXP bias_weightsSEXP) {
+RcppExport SEXP _xmaxentcpp_maxent_featured_space_create(SEXP num_pointsSEXP, SEXP sample_indicesSEXP, SEXP feature_ptrsSEXP, SEXP bias_weightsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -27,7 +27,7 @@ END_RCPP
 }
 // maxent_train
 List maxent_train(SEXP fs_ptr, int max_iter, double convergence, double beta_multiplier, double min_deviation);
-RcppExport SEXP _xmaxent_maxent_train(SEXP fs_ptrSEXP, SEXP max_iterSEXP, SEXP convergenceSEXP, SEXP beta_multiplierSEXP, SEXP min_deviationSEXP) {
+RcppExport SEXP _xmaxentcpp_maxent_train(SEXP fs_ptrSEXP, SEXP max_iterSEXP, SEXP convergenceSEXP, SEXP beta_multiplierSEXP, SEXP min_deviationSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -42,7 +42,7 @@ END_RCPP
 }
 // maxent_predict
 NumericVector maxent_predict(SEXP fs_ptr, NumericMatrix new_data);
-RcppExport SEXP _xmaxent_maxent_predict(SEXP fs_ptrSEXP, SEXP new_dataSEXP) {
+RcppExport SEXP _xmaxentcpp_maxent_predict(SEXP fs_ptrSEXP, SEXP new_dataSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -54,7 +54,7 @@ END_RCPP
 }
 // maxent_predict_env
 NumericVector maxent_predict_env(SEXP fs_ptr, NumericMatrix env);
-RcppExport SEXP _xmaxent_maxent_predict_env(SEXP fs_ptrSEXP, SEXP envSEXP) {
+RcppExport SEXP _xmaxentcpp_maxent_predict_env(SEXP fs_ptrSEXP, SEXP envSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -66,7 +66,7 @@ END_RCPP
 }
 // maxent_log_scores_cpp
 NumericVector maxent_log_scores_cpp(SEXP fs_ptr, NumericMatrix env);
-RcppExport SEXP _xmaxent_maxent_log_scores_cpp(SEXP fs_ptrSEXP, SEXP envSEXP) {
+RcppExport SEXP _xmaxentcpp_maxent_log_scores_cpp(SEXP fs_ptrSEXP, SEXP envSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -78,7 +78,7 @@ END_RCPP
 }
 // maxent_get_weights
 NumericVector maxent_get_weights(SEXP fs_ptr);
-RcppExport SEXP _xmaxent_maxent_get_weights(SEXP fs_ptrSEXP) {
+RcppExport SEXP _xmaxentcpp_maxent_get_weights(SEXP fs_ptrSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -89,7 +89,7 @@ END_RCPP
 }
 // maxent_get_entropy
 double maxent_get_entropy(SEXP fs_ptr);
-RcppExport SEXP _xmaxent_maxent_get_entropy(SEXP fs_ptrSEXP) {
+RcppExport SEXP _xmaxentcpp_maxent_get_entropy(SEXP fs_ptrSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -100,7 +100,7 @@ END_RCPP
 }
 // maxent_get_loss
 double maxent_get_loss(SEXP fs_ptr);
-RcppExport SEXP _xmaxent_maxent_get_loss(SEXP fs_ptrSEXP) {
+RcppExport SEXP _xmaxentcpp_maxent_get_loss(SEXP fs_ptrSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -111,7 +111,7 @@ END_RCPP
 }
 // maxent_write_lambdas
 void maxent_write_lambdas(SEXP fs_ptr, std::string filename);
-RcppExport SEXP _xmaxent_maxent_write_lambdas(SEXP fs_ptrSEXP, SEXP filenameSEXP) {
+RcppExport SEXP _xmaxentcpp_maxent_write_lambdas(SEXP fs_ptrSEXP, SEXP filenameSEXP) {
 BEGIN_RCPP
     Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< SEXP >::type fs_ptr(fs_ptrSEXP);
@@ -122,7 +122,7 @@ END_RCPP
 }
 // maxent_read_lambdas
 void maxent_read_lambdas(SEXP fs_ptr, std::string filename);
-RcppExport SEXP _xmaxent_maxent_read_lambdas(SEXP fs_ptrSEXP, SEXP filenameSEXP) {
+RcppExport SEXP _xmaxentcpp_maxent_read_lambdas(SEXP fs_ptrSEXP, SEXP filenameSEXP) {
 BEGIN_RCPP
     Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< SEXP >::type fs_ptr(fs_ptrSEXP);
@@ -133,7 +133,7 @@ END_RCPP
 }
 // maxent_set_sample_expectations
 void maxent_set_sample_expectations(SEXP fs_ptr, double beta_multiplier, double min_deviation);
-RcppExport SEXP _xmaxent_maxent_set_sample_expectations(SEXP fs_ptrSEXP, SEXP beta_multiplierSEXP, SEXP min_deviationSEXP) {
+RcppExport SEXP _xmaxentcpp_maxent_set_sample_expectations(SEXP fs_ptrSEXP, SEXP beta_multiplierSEXP, SEXP min_deviationSEXP) {
 BEGIN_RCPP
     Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< SEXP >::type fs_ptr(fs_ptrSEXP);
@@ -145,7 +145,7 @@ END_RCPP
 }
 // maxent_sequential_train
 List maxent_sequential_train(SEXP fs_ptr, int max_iter, double convergence, double beta_multiplier, double min_deviation, int parallel_update_frequency, bool disable_convergence_test, Rcpp::IntegerVector trajectory_iterations);
-RcppExport SEXP _xmaxent_maxent_sequential_train(SEXP fs_ptrSEXP, SEXP max_iterSEXP, SEXP convergenceSEXP, SEXP beta_multiplierSEXP, SEXP min_deviationSEXP, SEXP parallel_update_frequencySEXP, SEXP disable_convergence_testSEXP, SEXP trajectory_iterationsSEXP) {
+RcppExport SEXP _xmaxentcpp_maxent_sequential_train(SEXP fs_ptrSEXP, SEXP max_iterSEXP, SEXP convergenceSEXP, SEXP beta_multiplierSEXP, SEXP min_deviationSEXP, SEXP parallel_update_frequencySEXP, SEXP disable_convergence_testSEXP, SEXP trajectory_iterationsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -163,7 +163,7 @@ END_RCPP
 }
 // maxent_optimize
 List maxent_optimize(SEXP fs_ptr, std::string optimizer, int max_iter, double convergence, double beta_multiplier, double min_deviation, int parallel_update_frequency, bool disable_convergence_test, int lbfgs_memory, double gradient_tolerance, Rcpp::IntegerVector trajectory_iterations, Rcpp::IntegerVector groups);
-RcppExport SEXP _xmaxent_maxent_optimize(SEXP fs_ptrSEXP, SEXP optimizerSEXP, SEXP max_iterSEXP, SEXP convergenceSEXP, SEXP beta_multiplierSEXP, SEXP min_deviationSEXP, SEXP parallel_update_frequencySEXP, SEXP disable_convergence_testSEXP, SEXP lbfgs_memorySEXP, SEXP gradient_toleranceSEXP, SEXP trajectory_iterationsSEXP, SEXP groupsSEXP) {
+RcppExport SEXP _xmaxentcpp_maxent_optimize(SEXP fs_ptrSEXP, SEXP optimizerSEXP, SEXP max_iterSEXP, SEXP convergenceSEXP, SEXP beta_multiplierSEXP, SEXP min_deviationSEXP, SEXP parallel_update_frequencySEXP, SEXP disable_convergence_testSEXP, SEXP lbfgs_memorySEXP, SEXP gradient_toleranceSEXP, SEXP trajectory_iterationsSEXP, SEXP groupsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -185,7 +185,7 @@ END_RCPP
 }
 // maxent_available_optimizers
 CharacterVector maxent_available_optimizers();
-RcppExport SEXP _xmaxent_maxent_available_optimizers() {
+RcppExport SEXP _xmaxentcpp_maxent_available_optimizers() {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -195,7 +195,7 @@ END_RCPP
 }
 // maxent_featured_space_info
 List maxent_featured_space_info(SEXP fs_ptr);
-RcppExport SEXP _xmaxent_maxent_featured_space_info(SEXP fs_ptrSEXP) {
+RcppExport SEXP _xmaxentcpp_maxent_featured_space_info(SEXP fs_ptrSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -206,7 +206,7 @@ END_RCPP
 }
 // maxent_experiment_key_cpp
 std::string maxent_experiment_key_cpp(SEXP fs_ptr);
-RcppExport SEXP _xmaxent_maxent_experiment_key_cpp(SEXP fs_ptrSEXP) {
+RcppExport SEXP _xmaxentcpp_maxent_experiment_key_cpp(SEXP fs_ptrSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -217,7 +217,7 @@ END_RCPP
 }
 // maxent_env_variable_names_cpp
 CharacterVector maxent_env_variable_names_cpp(SEXP fs_ptr);
-RcppExport SEXP _xmaxent_maxent_env_variable_names_cpp(SEXP fs_ptrSEXP) {
+RcppExport SEXP _xmaxentcpp_maxent_env_variable_names_cpp(SEXP fs_ptrSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -228,7 +228,7 @@ END_RCPP
 }
 // maxent_set_streaming_eval
 void maxent_set_streaming_eval(SEXP fs_ptr, bool enabled);
-RcppExport SEXP _xmaxent_maxent_set_streaming_eval(SEXP fs_ptrSEXP, SEXP enabledSEXP) {
+RcppExport SEXP _xmaxentcpp_maxent_set_streaming_eval(SEXP fs_ptrSEXP, SEXP enabledSEXP) {
 BEGIN_RCPP
     Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< SEXP >::type fs_ptr(fs_ptrSEXP);
@@ -239,7 +239,7 @@ END_RCPP
 }
 // maxent_featured_space_from_callback
 SEXP maxent_featured_space_from_callback(int num_points, int num_layers, CharacterVector layer_names, IntegerVector sample_indices, CharacterVector feature_types, int n_thresholds, int n_hinges, Function next_tile_fn, Function reset_fn, bool use_cache, int n_isplines, double smooth_width, int n_spline_knots, IntegerVector monotone);
-RcppExport SEXP _xmaxent_maxent_featured_space_from_callback(SEXP num_pointsSEXP, SEXP num_layersSEXP, SEXP layer_namesSEXP, SEXP sample_indicesSEXP, SEXP feature_typesSEXP, SEXP n_thresholdsSEXP, SEXP n_hingesSEXP, SEXP next_tile_fnSEXP, SEXP reset_fnSEXP, SEXP use_cacheSEXP, SEXP n_isplinesSEXP, SEXP smooth_widthSEXP, SEXP n_spline_knotsSEXP, SEXP monotoneSEXP) {
+RcppExport SEXP _xmaxentcpp_maxent_featured_space_from_callback(SEXP num_pointsSEXP, SEXP num_layersSEXP, SEXP layer_namesSEXP, SEXP sample_indicesSEXP, SEXP feature_typesSEXP, SEXP n_thresholdsSEXP, SEXP n_hingesSEXP, SEXP next_tile_fnSEXP, SEXP reset_fnSEXP, SEXP use_cacheSEXP, SEXP n_isplinesSEXP, SEXP smooth_widthSEXP, SEXP n_spline_knotsSEXP, SEXP monotoneSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -263,7 +263,7 @@ END_RCPP
 }
 // maxent_featured_space_from_spatraster_callback
 SEXP maxent_featured_space_from_spatraster_callback(SEXP preserved_rast, SEXP rast_xptr, int num_points, int num_layers, CharacterVector layer_names, IntegerVector sample_indices, CharacterVector feature_types, int n_thresholds, int n_hinges, Function next_tile_fn, Function reset_fn, bool enable_streaming_eval, bool use_cache, int n_isplines, double smooth_width, int n_spline_knots, IntegerVector monotone);
-RcppExport SEXP _xmaxent_maxent_featured_space_from_spatraster_callback(SEXP preserved_rastSEXP, SEXP rast_xptrSEXP, SEXP num_pointsSEXP, SEXP num_layersSEXP, SEXP layer_namesSEXP, SEXP sample_indicesSEXP, SEXP feature_typesSEXP, SEXP n_thresholdsSEXP, SEXP n_hingesSEXP, SEXP next_tile_fnSEXP, SEXP reset_fnSEXP, SEXP enable_streaming_evalSEXP, SEXP use_cacheSEXP, SEXP n_isplinesSEXP, SEXP smooth_widthSEXP, SEXP n_spline_knotsSEXP, SEXP monotoneSEXP) {
+RcppExport SEXP _xmaxentcpp_maxent_featured_space_from_spatraster_callback(SEXP preserved_rastSEXP, SEXP rast_xptrSEXP, SEXP num_pointsSEXP, SEXP num_layersSEXP, SEXP layer_namesSEXP, SEXP sample_indicesSEXP, SEXP feature_typesSEXP, SEXP n_thresholdsSEXP, SEXP n_hingesSEXP, SEXP next_tile_fnSEXP, SEXP reset_fnSEXP, SEXP enable_streaming_evalSEXP, SEXP use_cacheSEXP, SEXP n_isplinesSEXP, SEXP smooth_widthSEXP, SEXP n_spline_knotsSEXP, SEXP monotoneSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -290,7 +290,7 @@ END_RCPP
 }
 // maxent_extract_occurrence_from_callback
 NumericMatrix maxent_extract_occurrence_from_callback(int num_points, int num_layers, IntegerVector occurrence_indices, Function next_tile_fn, Function reset_fn, SEXP preserved_rast);
-RcppExport SEXP _xmaxent_maxent_extract_occurrence_from_callback(SEXP num_pointsSEXP, SEXP num_layersSEXP, SEXP occurrence_indicesSEXP, SEXP next_tile_fnSEXP, SEXP reset_fnSEXP, SEXP preserved_rastSEXP) {
+RcppExport SEXP _xmaxentcpp_maxent_extract_occurrence_from_callback(SEXP num_pointsSEXP, SEXP num_layersSEXP, SEXP occurrence_indicesSEXP, SEXP next_tile_fnSEXP, SEXP reset_fnSEXP, SEXP preserved_rastSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -306,7 +306,7 @@ END_RCPP
 }
 // maxent_log_likelihood_cpp
 double maxent_log_likelihood_cpp(SEXP fs_ptr);
-RcppExport SEXP _xmaxent_maxent_log_likelihood_cpp(SEXP fs_ptrSEXP) {
+RcppExport SEXP _xmaxentcpp_maxent_log_likelihood_cpp(SEXP fs_ptrSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -317,7 +317,7 @@ END_RCPP
 }
 // maxent_set_lambdas_cpp
 void maxent_set_lambdas_cpp(SEXP fs_ptr, NumericVector lambdas);
-RcppExport SEXP _xmaxent_maxent_set_lambdas_cpp(SEXP fs_ptrSEXP, SEXP lambdasSEXP) {
+RcppExport SEXP _xmaxentcpp_maxent_set_lambdas_cpp(SEXP fs_ptrSEXP, SEXP lambdasSEXP) {
 BEGIN_RCPP
     Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< SEXP >::type fs_ptr(fs_ptrSEXP);
@@ -328,7 +328,7 @@ END_RCPP
 }
 // maxent_profile_data_cpp
 List maxent_profile_data_cpp(SEXP fs_ptr, IntegerVector active);
-RcppExport SEXP _xmaxent_maxent_profile_data_cpp(SEXP fs_ptrSEXP, SEXP activeSEXP) {
+RcppExport SEXP _xmaxentcpp_maxent_profile_data_cpp(SEXP fs_ptrSEXP, SEXP activeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -340,7 +340,7 @@ END_RCPP
 }
 // maxent_refit_unpenalized_cpp
 List maxent_refit_unpenalized_cpp(SEXP fs_ptr, int max_iter, double gradient_tolerance);
-RcppExport SEXP _xmaxent_maxent_refit_unpenalized_cpp(SEXP fs_ptrSEXP, SEXP max_iterSEXP, SEXP gradient_toleranceSEXP) {
+RcppExport SEXP _xmaxentcpp_maxent_refit_unpenalized_cpp(SEXP fs_ptrSEXP, SEXP max_iterSEXP, SEXP gradient_toleranceSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -353,7 +353,7 @@ END_RCPP
 }
 // maxent_feature_meta_cpp
 DataFrame maxent_feature_meta_cpp(SEXP fs_ptr);
-RcppExport SEXP _xmaxent_maxent_feature_meta_cpp(SEXP fs_ptrSEXP) {
+RcppExport SEXP _xmaxentcpp_maxent_feature_meta_cpp(SEXP fs_ptrSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -364,7 +364,7 @@ END_RCPP
 }
 // create_linear_feature
 SEXP create_linear_feature(NumericVector values, String name, double min_val, double max_val);
-RcppExport SEXP _xmaxent_create_linear_feature(SEXP valuesSEXP, SEXP nameSEXP, SEXP min_valSEXP, SEXP max_valSEXP) {
+RcppExport SEXP _xmaxentcpp_create_linear_feature(SEXP valuesSEXP, SEXP nameSEXP, SEXP min_valSEXP, SEXP max_valSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -378,7 +378,7 @@ END_RCPP
 }
 // create_quadratic_feature
 SEXP create_quadratic_feature(NumericVector values, String name, double min_val, double max_val);
-RcppExport SEXP _xmaxent_create_quadratic_feature(SEXP valuesSEXP, SEXP nameSEXP, SEXP min_valSEXP, SEXP max_valSEXP) {
+RcppExport SEXP _xmaxentcpp_create_quadratic_feature(SEXP valuesSEXP, SEXP nameSEXP, SEXP min_valSEXP, SEXP max_valSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -392,7 +392,7 @@ END_RCPP
 }
 // create_product_feature
 SEXP create_product_feature(NumericVector values1, NumericVector values2, String name, double min1, double max1, double min2, double max2);
-RcppExport SEXP _xmaxent_create_product_feature(SEXP values1SEXP, SEXP values2SEXP, SEXP nameSEXP, SEXP min1SEXP, SEXP max1SEXP, SEXP min2SEXP, SEXP max2SEXP) {
+RcppExport SEXP _xmaxentcpp_create_product_feature(SEXP values1SEXP, SEXP values2SEXP, SEXP nameSEXP, SEXP min1SEXP, SEXP max1SEXP, SEXP min2SEXP, SEXP max2SEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -409,7 +409,7 @@ END_RCPP
 }
 // create_threshold_feature
 SEXP create_threshold_feature(NumericVector values, String name, double threshold);
-RcppExport SEXP _xmaxent_create_threshold_feature(SEXP valuesSEXP, SEXP nameSEXP, SEXP thresholdSEXP) {
+RcppExport SEXP _xmaxentcpp_create_threshold_feature(SEXP valuesSEXP, SEXP nameSEXP, SEXP thresholdSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -422,7 +422,7 @@ END_RCPP
 }
 // create_hinge_feature
 SEXP create_hinge_feature(NumericVector values, String name, double min_knot, double max_knot, bool is_reverse);
-RcppExport SEXP _xmaxent_create_hinge_feature(SEXP valuesSEXP, SEXP nameSEXP, SEXP min_knotSEXP, SEXP max_knotSEXP, SEXP is_reverseSEXP) {
+RcppExport SEXP _xmaxentcpp_create_hinge_feature(SEXP valuesSEXP, SEXP nameSEXP, SEXP min_knotSEXP, SEXP max_knotSEXP, SEXP is_reverseSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -437,7 +437,7 @@ END_RCPP
 }
 // feature_eval
 double feature_eval(SEXP feature_ptr, int index);
-RcppExport SEXP _xmaxent_feature_eval(SEXP feature_ptrSEXP, SEXP indexSEXP) {
+RcppExport SEXP _xmaxentcpp_feature_eval(SEXP feature_ptrSEXP, SEXP indexSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -449,7 +449,7 @@ END_RCPP
 }
 // feature_get_info
 List feature_get_info(SEXP feature_ptr);
-RcppExport SEXP _xmaxent_feature_get_info(SEXP feature_ptrSEXP) {
+RcppExport SEXP _xmaxentcpp_feature_get_info(SEXP feature_ptrSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -460,7 +460,7 @@ END_RCPP
 }
 // generate_features
 List generate_features(List data_list, CharacterVector feature_types, int n_thresholds, int n_hinges, IntegerVector categorical_indices, int n_isplines, double smooth_width, IntegerVector monotone, int n_spline_knots);
-RcppExport SEXP _xmaxent_generate_features(SEXP data_listSEXP, SEXP feature_typesSEXP, SEXP n_thresholdsSEXP, SEXP n_hingesSEXP, SEXP categorical_indicesSEXP, SEXP n_isplinesSEXP, SEXP smooth_widthSEXP, SEXP monotoneSEXP, SEXP n_spline_knotsSEXP) {
+RcppExport SEXP _xmaxentcpp_generate_features(SEXP data_listSEXP, SEXP feature_typesSEXP, SEXP n_thresholdsSEXP, SEXP n_hingesSEXP, SEXP categorical_indicesSEXP, SEXP n_isplinesSEXP, SEXP smooth_widthSEXP, SEXP monotoneSEXP, SEXP n_spline_knotsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -479,7 +479,7 @@ END_RCPP
 }
 // create_binary_feature
 SEXP create_binary_feature(NumericVector values, String name, double target);
-RcppExport SEXP _xmaxent_create_binary_feature(SEXP valuesSEXP, SEXP nameSEXP, SEXP targetSEXP) {
+RcppExport SEXP _xmaxentcpp_create_binary_feature(SEXP valuesSEXP, SEXP nameSEXP, SEXP targetSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -492,7 +492,7 @@ END_RCPP
 }
 // grid_read_asc
 SEXP grid_read_asc(std::string filename);
-RcppExport SEXP _xmaxent_grid_read_asc(SEXP filenameSEXP) {
+RcppExport SEXP _xmaxentcpp_grid_read_asc(SEXP filenameSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -503,7 +503,7 @@ END_RCPP
 }
 // grid_write_asc
 void grid_write_asc(SEXP grid_ptr, std::string filename, bool scientific);
-RcppExport SEXP _xmaxent_grid_write_asc(SEXP grid_ptrSEXP, SEXP filenameSEXP, SEXP scientificSEXP) {
+RcppExport SEXP _xmaxentcpp_grid_write_asc(SEXP grid_ptrSEXP, SEXP filenameSEXP, SEXP scientificSEXP) {
 BEGIN_RCPP
     Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< SEXP >::type grid_ptr(grid_ptrSEXP);
@@ -515,7 +515,7 @@ END_RCPP
 }
 // grid_read_file
 SEXP grid_read_file(std::string filename);
-RcppExport SEXP _xmaxent_grid_read_file(SEXP filenameSEXP) {
+RcppExport SEXP _xmaxentcpp_grid_read_file(SEXP filenameSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -526,7 +526,7 @@ END_RCPP
 }
 // grid_float_info
 List grid_float_info(SEXP grid_ptr);
-RcppExport SEXP _xmaxent_grid_float_info(SEXP grid_ptrSEXP) {
+RcppExport SEXP _xmaxentcpp_grid_float_info(SEXP grid_ptrSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -537,7 +537,7 @@ END_RCPP
 }
 // grid_float_to_matrix
 NumericMatrix grid_float_to_matrix(SEXP grid_ptr);
-RcppExport SEXP _xmaxent_grid_float_to_matrix(SEXP grid_ptrSEXP) {
+RcppExport SEXP _xmaxentcpp_grid_float_to_matrix(SEXP grid_ptrSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -548,7 +548,7 @@ END_RCPP
 }
 // grid_float_from_matrix
 SEXP grid_float_from_matrix(NumericMatrix mat, double xll, double yll, double cellsize, double nodata, std::string name);
-RcppExport SEXP _xmaxent_grid_float_from_matrix(SEXP matSEXP, SEXP xllSEXP, SEXP yllSEXP, SEXP cellsizeSEXP, SEXP nodataSEXP, SEXP nameSEXP) {
+RcppExport SEXP _xmaxentcpp_grid_float_from_matrix(SEXP matSEXP, SEXP xllSEXP, SEXP yllSEXP, SEXP cellsizeSEXP, SEXP nodataSEXP, SEXP nameSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -564,7 +564,7 @@ END_RCPP
 }
 // csv_open
 SEXP csv_open(std::string filename, bool has_header);
-RcppExport SEXP _xmaxent_csv_open(SEXP filenameSEXP, SEXP has_headerSEXP) {
+RcppExport SEXP _xmaxentcpp_csv_open(SEXP filenameSEXP, SEXP has_headerSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -576,7 +576,7 @@ END_RCPP
 }
 // csv_headers
 CharacterVector csv_headers(SEXP reader_ptr);
-RcppExport SEXP _xmaxent_csv_headers(SEXP reader_ptrSEXP) {
+RcppExport SEXP _xmaxentcpp_csv_headers(SEXP reader_ptrSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -587,7 +587,7 @@ END_RCPP
 }
 // csv_next_record
 SEXP csv_next_record(SEXP reader_ptr);
-RcppExport SEXP _xmaxent_csv_next_record(SEXP reader_ptrSEXP) {
+RcppExport SEXP _xmaxentcpp_csv_next_record(SEXP reader_ptrSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -598,7 +598,7 @@ END_RCPP
 }
 // csv_read_double_column
 NumericVector csv_read_double_column(SEXP reader_ptr, std::string field);
-RcppExport SEXP _xmaxent_csv_read_double_column(SEXP reader_ptrSEXP, SEXP fieldSEXP) {
+RcppExport SEXP _xmaxentcpp_csv_read_double_column(SEXP reader_ptrSEXP, SEXP fieldSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -610,7 +610,7 @@ END_RCPP
 }
 // csv_close
 void csv_close(SEXP reader_ptr);
-RcppExport SEXP _xmaxent_csv_close(SEXP reader_ptrSEXP) {
+RcppExport SEXP _xmaxentcpp_csv_close(SEXP reader_ptrSEXP) {
 BEGIN_RCPP
     Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< SEXP >::type reader_ptr(reader_ptrSEXP);
@@ -620,7 +620,7 @@ END_RCPP
 }
 // csv_writer_open
 SEXP csv_writer_open(std::string filename, bool append, int precision);
-RcppExport SEXP _xmaxent_csv_writer_open(SEXP filenameSEXP, SEXP appendSEXP, SEXP precisionSEXP) {
+RcppExport SEXP _xmaxentcpp_csv_writer_open(SEXP filenameSEXP, SEXP appendSEXP, SEXP precisionSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -633,7 +633,7 @@ END_RCPP
 }
 // csv_writer_print
 void csv_writer_print(SEXP writer_ptr, std::string column, std::string value);
-RcppExport SEXP _xmaxent_csv_writer_print(SEXP writer_ptrSEXP, SEXP columnSEXP, SEXP valueSEXP) {
+RcppExport SEXP _xmaxentcpp_csv_writer_print(SEXP writer_ptrSEXP, SEXP columnSEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< SEXP >::type writer_ptr(writer_ptrSEXP);
@@ -645,7 +645,7 @@ END_RCPP
 }
 // csv_writer_print_double
 void csv_writer_print_double(SEXP writer_ptr, std::string column, double value);
-RcppExport SEXP _xmaxent_csv_writer_print_double(SEXP writer_ptrSEXP, SEXP columnSEXP, SEXP valueSEXP) {
+RcppExport SEXP _xmaxentcpp_csv_writer_print_double(SEXP writer_ptrSEXP, SEXP columnSEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< SEXP >::type writer_ptr(writer_ptrSEXP);
@@ -657,7 +657,7 @@ END_RCPP
 }
 // csv_writer_println
 void csv_writer_println(SEXP writer_ptr);
-RcppExport SEXP _xmaxent_csv_writer_println(SEXP writer_ptrSEXP) {
+RcppExport SEXP _xmaxentcpp_csv_writer_println(SEXP writer_ptrSEXP) {
 BEGIN_RCPP
     Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< SEXP >::type writer_ptr(writer_ptrSEXP);
@@ -667,7 +667,7 @@ END_RCPP
 }
 // csv_writer_close
 void csv_writer_close(SEXP writer_ptr);
-RcppExport SEXP _xmaxent_csv_writer_close(SEXP writer_ptrSEXP) {
+RcppExport SEXP _xmaxentcpp_csv_writer_close(SEXP writer_ptrSEXP) {
 BEGIN_RCPP
     Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< SEXP >::type writer_ptr(writer_ptrSEXP);
@@ -677,7 +677,7 @@ END_RCPP
 }
 // create_layer
 SEXP create_layer(std::string name, std::string type_str);
-RcppExport SEXP _xmaxent_create_layer(SEXP nameSEXP, SEXP type_strSEXP) {
+RcppExport SEXP _xmaxentcpp_create_layer(SEXP nameSEXP, SEXP type_strSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -689,7 +689,7 @@ END_RCPP
 }
 // get_layer_info
 List get_layer_info(SEXP layer_ptr);
-RcppExport SEXP _xmaxent_get_layer_info(SEXP layer_ptrSEXP) {
+RcppExport SEXP _xmaxentcpp_get_layer_info(SEXP layer_ptrSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -700,7 +700,7 @@ END_RCPP
 }
 // layer_name_from_path
 std::string layer_name_from_path(std::string path);
-RcppExport SEXP _xmaxent_layer_name_from_path(SEXP pathSEXP) {
+RcppExport SEXP _xmaxentcpp_layer_name_from_path(SEXP pathSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -711,7 +711,7 @@ END_RCPP
 }
 // create_grid_dimension
 SEXP create_grid_dimension(int nrows, int ncols, double xll, double yll, double cellsize);
-RcppExport SEXP _xmaxent_create_grid_dimension(SEXP nrowsSEXP, SEXP ncolsSEXP, SEXP xllSEXP, SEXP yllSEXP, SEXP cellsizeSEXP) {
+RcppExport SEXP _xmaxentcpp_create_grid_dimension(SEXP nrowsSEXP, SEXP ncolsSEXP, SEXP xllSEXP, SEXP yllSEXP, SEXP cellsizeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -726,7 +726,7 @@ END_RCPP
 }
 // get_grid_dimension_info
 List get_grid_dimension_info(SEXP dim_ptr);
-RcppExport SEXP _xmaxent_get_grid_dimension_info(SEXP dim_ptrSEXP) {
+RcppExport SEXP _xmaxentcpp_get_grid_dimension_info(SEXP dim_ptrSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -737,7 +737,7 @@ END_RCPP
 }
 // coords_to_rowcol
 IntegerVector coords_to_rowcol(SEXP dim_ptr, double lon, double lat);
-RcppExport SEXP _xmaxent_coords_to_rowcol(SEXP dim_ptrSEXP, SEXP lonSEXP, SEXP latSEXP) {
+RcppExport SEXP _xmaxentcpp_coords_to_rowcol(SEXP dim_ptrSEXP, SEXP lonSEXP, SEXP latSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -750,7 +750,7 @@ END_RCPP
 }
 // create_sample
 SEXP create_sample(int point, int row, int col, double lat, double lon, String name);
-RcppExport SEXP _xmaxent_create_sample(SEXP pointSEXP, SEXP rowSEXP, SEXP colSEXP, SEXP latSEXP, SEXP lonSEXP, SEXP nameSEXP) {
+RcppExport SEXP _xmaxentcpp_create_sample(SEXP pointSEXP, SEXP rowSEXP, SEXP colSEXP, SEXP latSEXP, SEXP lonSEXP, SEXP nameSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -766,7 +766,7 @@ END_RCPP
 }
 // get_sample_info
 List get_sample_info(SEXP sample_ptr);
-RcppExport SEXP _xmaxent_get_sample_info(SEXP sample_ptrSEXP) {
+RcppExport SEXP _xmaxentcpp_get_sample_info(SEXP sample_ptrSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -777,7 +777,7 @@ END_RCPP
 }
 // sample_set_feature
 void sample_set_feature(SEXP sample_ptr, String feature_name, double value);
-RcppExport SEXP _xmaxent_sample_set_feature(SEXP sample_ptrSEXP, SEXP feature_nameSEXP, SEXP valueSEXP) {
+RcppExport SEXP _xmaxentcpp_sample_set_feature(SEXP sample_ptrSEXP, SEXP feature_nameSEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< SEXP >::type sample_ptr(sample_ptrSEXP);
@@ -789,7 +789,7 @@ END_RCPP
 }
 // sample_get_feature
 double sample_get_feature(SEXP sample_ptr, String feature_name, double default_val);
-RcppExport SEXP _xmaxent_sample_get_feature(SEXP sample_ptrSEXP, SEXP feature_nameSEXP, SEXP default_valSEXP) {
+RcppExport SEXP _xmaxentcpp_sample_get_feature(SEXP sample_ptrSEXP, SEXP feature_nameSEXP, SEXP default_valSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -802,7 +802,7 @@ END_RCPP
 }
 // create_grid_float
 SEXP create_grid_float(SEXP dim_ptr, String name, double nodata_value);
-RcppExport SEXP _xmaxent_create_grid_float(SEXP dim_ptrSEXP, SEXP nameSEXP, SEXP nodata_valueSEXP) {
+RcppExport SEXP _xmaxentcpp_create_grid_float(SEXP dim_ptrSEXP, SEXP nameSEXP, SEXP nodata_valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -815,7 +815,7 @@ END_RCPP
 }
 // grid_get_value
 double grid_get_value(SEXP grid_ptr, int row, int col);
-RcppExport SEXP _xmaxent_grid_get_value(SEXP grid_ptrSEXP, SEXP rowSEXP, SEXP colSEXP) {
+RcppExport SEXP _xmaxentcpp_grid_get_value(SEXP grid_ptrSEXP, SEXP rowSEXP, SEXP colSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -828,7 +828,7 @@ END_RCPP
 }
 // grid_set_value
 void grid_set_value(SEXP grid_ptr, int row, int col, double value);
-RcppExport SEXP _xmaxent_grid_set_value(SEXP grid_ptrSEXP, SEXP rowSEXP, SEXP colSEXP, SEXP valueSEXP) {
+RcppExport SEXP _xmaxentcpp_grid_set_value(SEXP grid_ptrSEXP, SEXP rowSEXP, SEXP colSEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< SEXP >::type grid_ptr(grid_ptrSEXP);
@@ -841,7 +841,7 @@ END_RCPP
 }
 // grid_has_data
 bool grid_has_data(SEXP grid_ptr, int row, int col);
-RcppExport SEXP _xmaxent_grid_has_data(SEXP grid_ptrSEXP, SEXP rowSEXP, SEXP colSEXP) {
+RcppExport SEXP _xmaxentcpp_grid_has_data(SEXP grid_ptrSEXP, SEXP rowSEXP, SEXP colSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -854,7 +854,7 @@ END_RCPP
 }
 // grid_to_matrix
 NumericMatrix grid_to_matrix(SEXP grid_ptr);
-RcppExport SEXP _xmaxent_grid_to_matrix(SEXP grid_ptrSEXP) {
+RcppExport SEXP _xmaxentcpp_grid_to_matrix(SEXP grid_ptrSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -865,7 +865,7 @@ END_RCPP
 }
 // grid_get_values_batch
 NumericVector grid_get_values_batch(SEXP grid_ptr, IntegerVector rows, IntegerVector cols);
-RcppExport SEXP _xmaxent_grid_get_values_batch(SEXP grid_ptrSEXP, SEXP rowsSEXP, SEXP colsSEXP) {
+RcppExport SEXP _xmaxentcpp_grid_get_values_batch(SEXP grid_ptrSEXP, SEXP rowsSEXP, SEXP colsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -878,7 +878,7 @@ END_RCPP
 }
 // grid_from_matrix
 void grid_from_matrix(SEXP grid_ptr, NumericMatrix mat);
-RcppExport SEXP _xmaxent_grid_from_matrix(SEXP grid_ptrSEXP, SEXP matSEXP) {
+RcppExport SEXP _xmaxentcpp_grid_from_matrix(SEXP grid_ptrSEXP, SEXP matSEXP) {
 BEGIN_RCPP
     Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< SEXP >::type grid_ptr(grid_ptrSEXP);
@@ -889,7 +889,7 @@ END_RCPP
 }
 // compute_permutation_importance
 DataFrame compute_permutation_importance(SEXP fs_ptr, List grid_ptrs, CharacterVector feature_names, IntegerVector presence_rows, IntegerVector presence_cols, IntegerVector absence_rows, IntegerVector absence_cols, int seed);
-RcppExport SEXP _xmaxent_compute_permutation_importance(SEXP fs_ptrSEXP, SEXP grid_ptrsSEXP, SEXP feature_namesSEXP, SEXP presence_rowsSEXP, SEXP presence_colsSEXP, SEXP absence_rowsSEXP, SEXP absence_colsSEXP, SEXP seedSEXP) {
+RcppExport SEXP _xmaxentcpp_compute_permutation_importance(SEXP fs_ptrSEXP, SEXP grid_ptrsSEXP, SEXP feature_namesSEXP, SEXP presence_rowsSEXP, SEXP presence_colsSEXP, SEXP absence_rowsSEXP, SEXP absence_colsSEXP, SEXP seedSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -907,7 +907,7 @@ END_RCPP
 }
 // compute_percent_contribution
 DataFrame compute_percent_contribution(SEXP fs_ptr, CharacterVector feature_names);
-RcppExport SEXP _xmaxent_compute_percent_contribution(SEXP fs_ptrSEXP, SEXP feature_namesSEXP) {
+RcppExport SEXP _xmaxentcpp_compute_percent_contribution(SEXP fs_ptrSEXP, SEXP feature_namesSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -919,7 +919,7 @@ END_RCPP
 }
 // compute_response_curve
 DataFrame compute_response_curve(SEXP fs_ptr, List grid_ptrs, CharacterVector feature_names, int var_index, int n_steps);
-RcppExport SEXP _xmaxent_compute_response_curve(SEXP fs_ptrSEXP, SEXP grid_ptrsSEXP, SEXP feature_namesSEXP, SEXP var_indexSEXP, SEXP n_stepsSEXP) {
+RcppExport SEXP _xmaxentcpp_compute_response_curve(SEXP fs_ptrSEXP, SEXP grid_ptrsSEXP, SEXP feature_namesSEXP, SEXP var_indexSEXP, SEXP n_stepsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -934,7 +934,7 @@ END_RCPP
 }
 // compute_response_curve_fixed
 DataFrame compute_response_curve_fixed(SEXP fs_ptr, NumericVector fixed_values, CharacterVector feature_names, int var_index, double var_min, double var_max, int n_steps);
-RcppExport SEXP _xmaxent_compute_response_curve_fixed(SEXP fs_ptrSEXP, SEXP fixed_valuesSEXP, SEXP feature_namesSEXP, SEXP var_indexSEXP, SEXP var_minSEXP, SEXP var_maxSEXP, SEXP n_stepsSEXP) {
+RcppExport SEXP _xmaxentcpp_compute_response_curve_fixed(SEXP fs_ptrSEXP, SEXP fixed_valuesSEXP, SEXP feature_namesSEXP, SEXP var_indexSEXP, SEXP var_minSEXP, SEXP var_maxSEXP, SEXP n_stepsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -951,7 +951,7 @@ END_RCPP
 }
 // clamp_grids
 List clamp_grids(List grid_ptrs, NumericVector var_mins, NumericVector var_maxs);
-RcppExport SEXP _xmaxent_clamp_grids(SEXP grid_ptrsSEXP, SEXP var_minsSEXP, SEXP var_maxsSEXP) {
+RcppExport SEXP _xmaxentcpp_clamp_grids(SEXP grid_ptrsSEXP, SEXP var_minsSEXP, SEXP var_maxsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -964,7 +964,7 @@ END_RCPP
 }
 // compute_variable_ranges
 DataFrame compute_variable_ranges(List grid_ptrs);
-RcppExport SEXP _xmaxent_compute_variable_ranges(SEXP grid_ptrsSEXP) {
+RcppExport SEXP _xmaxentcpp_compute_variable_ranges(SEXP grid_ptrsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -975,7 +975,7 @@ END_RCPP
 }
 // compute_mess
 List compute_mess(List grid_ptrs, List reference_values, CharacterVector feature_names);
-RcppExport SEXP _xmaxent_compute_mess(SEXP grid_ptrsSEXP, SEXP reference_valuesSEXP, SEXP feature_namesSEXP) {
+RcppExport SEXP _xmaxentcpp_compute_mess(SEXP grid_ptrsSEXP, SEXP reference_valuesSEXP, SEXP feature_namesSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -988,7 +988,7 @@ END_RCPP
 }
 // compute_mess_range
 List compute_mess_range(List grid_ptrs, NumericVector var_mins, NumericVector var_maxs);
-RcppExport SEXP _xmaxent_compute_mess_range(SEXP grid_ptrsSEXP, SEXP var_minsSEXP, SEXP var_maxsSEXP) {
+RcppExport SEXP _xmaxentcpp_compute_mess_range(SEXP grid_ptrsSEXP, SEXP var_minsSEXP, SEXP var_maxsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -1001,7 +1001,7 @@ END_RCPP
 }
 // compute_response_curve_deprecated
 DataFrame compute_response_curve_deprecated(SEXP fs_ptr, List grid_ptrs, CharacterVector feature_names, int var_index, int n_steps);
-RcppExport SEXP _xmaxent_compute_response_curve_deprecated(SEXP fs_ptrSEXP, SEXP grid_ptrsSEXP, SEXP feature_namesSEXP, SEXP var_indexSEXP, SEXP n_stepsSEXP) {
+RcppExport SEXP _xmaxentcpp_compute_response_curve_deprecated(SEXP fs_ptrSEXP, SEXP grid_ptrsSEXP, SEXP feature_namesSEXP, SEXP var_indexSEXP, SEXP n_stepsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -1016,7 +1016,7 @@ END_RCPP
 }
 // compute_response_curve_fixed_deprecated
 DataFrame compute_response_curve_fixed_deprecated(SEXP fs_ptr, NumericVector fixed_values, CharacterVector feature_names, int var_index, double var_min, double var_max, int n_steps);
-RcppExport SEXP _xmaxent_compute_response_curve_fixed_deprecated(SEXP fs_ptrSEXP, SEXP fixed_valuesSEXP, SEXP feature_namesSEXP, SEXP var_indexSEXP, SEXP var_minSEXP, SEXP var_maxSEXP, SEXP n_stepsSEXP) {
+RcppExport SEXP _xmaxentcpp_compute_response_curve_fixed_deprecated(SEXP fs_ptrSEXP, SEXP fixed_valuesSEXP, SEXP feature_namesSEXP, SEXP var_indexSEXP, SEXP var_minSEXP, SEXP var_maxSEXP, SEXP n_stepsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -1033,7 +1033,7 @@ END_RCPP
 }
 // eval_auc
 List eval_auc(NumericVector presence, NumericVector absence);
-RcppExport SEXP _xmaxent_eval_auc(SEXP presenceSEXP, SEXP absenceSEXP) {
+RcppExport SEXP _xmaxentcpp_eval_auc(SEXP presenceSEXP, SEXP absenceSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -1045,7 +1045,7 @@ END_RCPP
 }
 // eval_correlation
 double eval_correlation(NumericVector x, NumericVector y);
-RcppExport SEXP _xmaxent_eval_correlation(SEXP xSEXP, SEXP ySEXP) {
+RcppExport SEXP _xmaxentcpp_eval_correlation(SEXP xSEXP, SEXP ySEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -1057,7 +1057,7 @@ END_RCPP
 }
 // eval_logloss
 double eval_logloss(NumericVector presence, NumericVector absence);
-RcppExport SEXP _xmaxent_eval_logloss(SEXP presenceSEXP, SEXP absenceSEXP) {
+RcppExport SEXP _xmaxentcpp_eval_logloss(SEXP presenceSEXP, SEXP absenceSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -1069,7 +1069,7 @@ END_RCPP
 }
 // eval_square_error
 double eval_square_error(NumericVector presence, NumericVector absence);
-RcppExport SEXP _xmaxent_eval_square_error(SEXP presenceSEXP, SEXP absenceSEXP) {
+RcppExport SEXP _xmaxentcpp_eval_square_error(SEXP presenceSEXP, SEXP absenceSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -1081,7 +1081,7 @@ END_RCPP
 }
 // eval_misclassification
 double eval_misclassification(NumericVector presence, NumericVector absence);
-RcppExport SEXP _xmaxent_eval_misclassification(SEXP presenceSEXP, SEXP absenceSEXP) {
+RcppExport SEXP _xmaxentcpp_eval_misclassification(SEXP presenceSEXP, SEXP absenceSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -1093,7 +1093,7 @@ END_RCPP
 }
 // eval_model
 List eval_model(NumericVector presence, NumericVector absence);
-RcppExport SEXP _xmaxent_eval_model(SEXP presenceSEXP, SEXP absenceSEXP) {
+RcppExport SEXP _xmaxentcpp_eval_model(SEXP presenceSEXP, SEXP absenceSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -1105,7 +1105,7 @@ END_RCPP
 }
 // project_raw
 SEXP project_raw(SEXP fs_ptr, List grid_ptrs, CharacterVector feature_names);
-RcppExport SEXP _xmaxent_project_raw(SEXP fs_ptrSEXP, SEXP grid_ptrsSEXP, SEXP feature_namesSEXP) {
+RcppExport SEXP _xmaxentcpp_project_raw(SEXP fs_ptrSEXP, SEXP grid_ptrsSEXP, SEXP feature_namesSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -1118,7 +1118,7 @@ END_RCPP
 }
 // project_cloglog
 SEXP project_cloglog(SEXP fs_ptr, List grid_ptrs, CharacterVector feature_names);
-RcppExport SEXP _xmaxent_project_cloglog(SEXP fs_ptrSEXP, SEXP grid_ptrsSEXP, SEXP feature_namesSEXP) {
+RcppExport SEXP _xmaxentcpp_project_cloglog(SEXP fs_ptrSEXP, SEXP grid_ptrsSEXP, SEXP feature_namesSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -1131,7 +1131,7 @@ END_RCPP
 }
 // project_logistic
 SEXP project_logistic(SEXP fs_ptr, List grid_ptrs, CharacterVector feature_names);
-RcppExport SEXP _xmaxent_project_logistic(SEXP fs_ptrSEXP, SEXP grid_ptrsSEXP, SEXP feature_namesSEXP) {
+RcppExport SEXP _xmaxentcpp_project_logistic(SEXP fs_ptrSEXP, SEXP grid_ptrsSEXP, SEXP feature_namesSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -1144,7 +1144,7 @@ END_RCPP
 }
 // extract_predictions_raw
 NumericVector extract_predictions_raw(SEXP fs_ptr, List grid_ptrs, CharacterVector feature_names, IntegerVector rows, IntegerVector cols);
-RcppExport SEXP _xmaxent_extract_predictions_raw(SEXP fs_ptrSEXP, SEXP grid_ptrsSEXP, SEXP feature_namesSEXP, SEXP rowsSEXP, SEXP colsSEXP) {
+RcppExport SEXP _xmaxentcpp_extract_predictions_raw(SEXP fs_ptrSEXP, SEXP grid_ptrsSEXP, SEXP feature_namesSEXP, SEXP rowsSEXP, SEXP colsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -1159,7 +1159,7 @@ END_RCPP
 }
 // project_raw_deprecated
 SEXP project_raw_deprecated(SEXP fs_ptr, List grid_ptrs, CharacterVector feature_names);
-RcppExport SEXP _xmaxent_project_raw_deprecated(SEXP fs_ptrSEXP, SEXP grid_ptrsSEXP, SEXP feature_namesSEXP) {
+RcppExport SEXP _xmaxentcpp_project_raw_deprecated(SEXP fs_ptrSEXP, SEXP grid_ptrsSEXP, SEXP feature_namesSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -1172,7 +1172,7 @@ END_RCPP
 }
 // project_cloglog_deprecated
 SEXP project_cloglog_deprecated(SEXP fs_ptr, List grid_ptrs, CharacterVector feature_names);
-RcppExport SEXP _xmaxent_project_cloglog_deprecated(SEXP fs_ptrSEXP, SEXP grid_ptrsSEXP, SEXP feature_namesSEXP) {
+RcppExport SEXP _xmaxentcpp_project_cloglog_deprecated(SEXP fs_ptrSEXP, SEXP grid_ptrsSEXP, SEXP feature_namesSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -1185,7 +1185,7 @@ END_RCPP
 }
 // project_logistic_deprecated
 SEXP project_logistic_deprecated(SEXP fs_ptr, List grid_ptrs, CharacterVector feature_names);
-RcppExport SEXP _xmaxent_project_logistic_deprecated(SEXP fs_ptrSEXP, SEXP grid_ptrsSEXP, SEXP feature_namesSEXP) {
+RcppExport SEXP _xmaxentcpp_project_logistic_deprecated(SEXP fs_ptrSEXP, SEXP grid_ptrsSEXP, SEXP feature_namesSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -1198,7 +1198,7 @@ END_RCPP
 }
 // extract_predictions_deprecated
 NumericVector extract_predictions_deprecated(SEXP fs_ptr, List grid_ptrs, CharacterVector feature_names, IntegerVector rows, IntegerVector cols);
-RcppExport SEXP _xmaxent_extract_predictions_deprecated(SEXP fs_ptrSEXP, SEXP grid_ptrsSEXP, SEXP feature_namesSEXP, SEXP rowsSEXP, SEXP colsSEXP) {
+RcppExport SEXP _xmaxentcpp_extract_predictions_deprecated(SEXP fs_ptrSEXP, SEXP grid_ptrsSEXP, SEXP feature_namesSEXP, SEXP rowsSEXP, SEXP colsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -1213,102 +1213,102 @@ END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
-    {"_xmaxent_maxent_featured_space_create", (DL_FUNC) &_xmaxent_maxent_featured_space_create, 4},
-    {"_xmaxent_maxent_train", (DL_FUNC) &_xmaxent_maxent_train, 5},
-    {"_xmaxent_maxent_predict", (DL_FUNC) &_xmaxent_maxent_predict, 2},
-    {"_xmaxent_maxent_predict_env", (DL_FUNC) &_xmaxent_maxent_predict_env, 2},
-    {"_xmaxent_maxent_log_scores_cpp", (DL_FUNC) &_xmaxent_maxent_log_scores_cpp, 2},
-    {"_xmaxent_maxent_get_weights", (DL_FUNC) &_xmaxent_maxent_get_weights, 1},
-    {"_xmaxent_maxent_get_entropy", (DL_FUNC) &_xmaxent_maxent_get_entropy, 1},
-    {"_xmaxent_maxent_get_loss", (DL_FUNC) &_xmaxent_maxent_get_loss, 1},
-    {"_xmaxent_maxent_write_lambdas", (DL_FUNC) &_xmaxent_maxent_write_lambdas, 2},
-    {"_xmaxent_maxent_read_lambdas", (DL_FUNC) &_xmaxent_maxent_read_lambdas, 2},
-    {"_xmaxent_maxent_set_sample_expectations", (DL_FUNC) &_xmaxent_maxent_set_sample_expectations, 3},
-    {"_xmaxent_maxent_sequential_train", (DL_FUNC) &_xmaxent_maxent_sequential_train, 8},
-    {"_xmaxent_maxent_optimize", (DL_FUNC) &_xmaxent_maxent_optimize, 12},
-    {"_xmaxent_maxent_available_optimizers", (DL_FUNC) &_xmaxent_maxent_available_optimizers, 0},
-    {"_xmaxent_maxent_featured_space_info", (DL_FUNC) &_xmaxent_maxent_featured_space_info, 1},
-    {"_xmaxent_maxent_experiment_key_cpp", (DL_FUNC) &_xmaxent_maxent_experiment_key_cpp, 1},
-    {"_xmaxent_maxent_env_variable_names_cpp", (DL_FUNC) &_xmaxent_maxent_env_variable_names_cpp, 1},
-    {"_xmaxent_maxent_set_streaming_eval", (DL_FUNC) &_xmaxent_maxent_set_streaming_eval, 2},
-    {"_xmaxent_maxent_featured_space_from_callback", (DL_FUNC) &_xmaxent_maxent_featured_space_from_callback, 14},
-    {"_xmaxent_maxent_featured_space_from_spatraster_callback", (DL_FUNC) &_xmaxent_maxent_featured_space_from_spatraster_callback, 17},
-    {"_xmaxent_maxent_extract_occurrence_from_callback", (DL_FUNC) &_xmaxent_maxent_extract_occurrence_from_callback, 6},
-    {"_xmaxent_maxent_log_likelihood_cpp", (DL_FUNC) &_xmaxent_maxent_log_likelihood_cpp, 1},
-    {"_xmaxent_maxent_set_lambdas_cpp", (DL_FUNC) &_xmaxent_maxent_set_lambdas_cpp, 2},
-    {"_xmaxent_maxent_profile_data_cpp", (DL_FUNC) &_xmaxent_maxent_profile_data_cpp, 2},
-    {"_xmaxent_maxent_refit_unpenalized_cpp", (DL_FUNC) &_xmaxent_maxent_refit_unpenalized_cpp, 3},
-    {"_xmaxent_maxent_feature_meta_cpp", (DL_FUNC) &_xmaxent_maxent_feature_meta_cpp, 1},
-    {"_xmaxent_create_linear_feature", (DL_FUNC) &_xmaxent_create_linear_feature, 4},
-    {"_xmaxent_create_quadratic_feature", (DL_FUNC) &_xmaxent_create_quadratic_feature, 4},
-    {"_xmaxent_create_product_feature", (DL_FUNC) &_xmaxent_create_product_feature, 7},
-    {"_xmaxent_create_threshold_feature", (DL_FUNC) &_xmaxent_create_threshold_feature, 3},
-    {"_xmaxent_create_hinge_feature", (DL_FUNC) &_xmaxent_create_hinge_feature, 5},
-    {"_xmaxent_feature_eval", (DL_FUNC) &_xmaxent_feature_eval, 2},
-    {"_xmaxent_feature_get_info", (DL_FUNC) &_xmaxent_feature_get_info, 1},
-    {"_xmaxent_generate_features", (DL_FUNC) &_xmaxent_generate_features, 9},
-    {"_xmaxent_create_binary_feature", (DL_FUNC) &_xmaxent_create_binary_feature, 3},
-    {"_xmaxent_grid_read_asc", (DL_FUNC) &_xmaxent_grid_read_asc, 1},
-    {"_xmaxent_grid_write_asc", (DL_FUNC) &_xmaxent_grid_write_asc, 3},
-    {"_xmaxent_grid_read_file", (DL_FUNC) &_xmaxent_grid_read_file, 1},
-    {"_xmaxent_grid_float_info", (DL_FUNC) &_xmaxent_grid_float_info, 1},
-    {"_xmaxent_grid_float_to_matrix", (DL_FUNC) &_xmaxent_grid_float_to_matrix, 1},
-    {"_xmaxent_grid_float_from_matrix", (DL_FUNC) &_xmaxent_grid_float_from_matrix, 6},
-    {"_xmaxent_csv_open", (DL_FUNC) &_xmaxent_csv_open, 2},
-    {"_xmaxent_csv_headers", (DL_FUNC) &_xmaxent_csv_headers, 1},
-    {"_xmaxent_csv_next_record", (DL_FUNC) &_xmaxent_csv_next_record, 1},
-    {"_xmaxent_csv_read_double_column", (DL_FUNC) &_xmaxent_csv_read_double_column, 2},
-    {"_xmaxent_csv_close", (DL_FUNC) &_xmaxent_csv_close, 1},
-    {"_xmaxent_csv_writer_open", (DL_FUNC) &_xmaxent_csv_writer_open, 3},
-    {"_xmaxent_csv_writer_print", (DL_FUNC) &_xmaxent_csv_writer_print, 3},
-    {"_xmaxent_csv_writer_print_double", (DL_FUNC) &_xmaxent_csv_writer_print_double, 3},
-    {"_xmaxent_csv_writer_println", (DL_FUNC) &_xmaxent_csv_writer_println, 1},
-    {"_xmaxent_csv_writer_close", (DL_FUNC) &_xmaxent_csv_writer_close, 1},
-    {"_xmaxent_create_layer", (DL_FUNC) &_xmaxent_create_layer, 2},
-    {"_xmaxent_get_layer_info", (DL_FUNC) &_xmaxent_get_layer_info, 1},
-    {"_xmaxent_layer_name_from_path", (DL_FUNC) &_xmaxent_layer_name_from_path, 1},
-    {"_xmaxent_create_grid_dimension", (DL_FUNC) &_xmaxent_create_grid_dimension, 5},
-    {"_xmaxent_get_grid_dimension_info", (DL_FUNC) &_xmaxent_get_grid_dimension_info, 1},
-    {"_xmaxent_coords_to_rowcol", (DL_FUNC) &_xmaxent_coords_to_rowcol, 3},
-    {"_xmaxent_create_sample", (DL_FUNC) &_xmaxent_create_sample, 6},
-    {"_xmaxent_get_sample_info", (DL_FUNC) &_xmaxent_get_sample_info, 1},
-    {"_xmaxent_sample_set_feature", (DL_FUNC) &_xmaxent_sample_set_feature, 3},
-    {"_xmaxent_sample_get_feature", (DL_FUNC) &_xmaxent_sample_get_feature, 3},
-    {"_xmaxent_create_grid_float", (DL_FUNC) &_xmaxent_create_grid_float, 3},
-    {"_xmaxent_grid_get_value", (DL_FUNC) &_xmaxent_grid_get_value, 3},
-    {"_xmaxent_grid_set_value", (DL_FUNC) &_xmaxent_grid_set_value, 4},
-    {"_xmaxent_grid_has_data", (DL_FUNC) &_xmaxent_grid_has_data, 3},
-    {"_xmaxent_grid_to_matrix", (DL_FUNC) &_xmaxent_grid_to_matrix, 1},
-    {"_xmaxent_grid_get_values_batch", (DL_FUNC) &_xmaxent_grid_get_values_batch, 3},
-    {"_xmaxent_grid_from_matrix", (DL_FUNC) &_xmaxent_grid_from_matrix, 2},
-    {"_xmaxent_compute_permutation_importance", (DL_FUNC) &_xmaxent_compute_permutation_importance, 8},
-    {"_xmaxent_compute_percent_contribution", (DL_FUNC) &_xmaxent_compute_percent_contribution, 2},
-    {"_xmaxent_compute_response_curve", (DL_FUNC) &_xmaxent_compute_response_curve, 5},
-    {"_xmaxent_compute_response_curve_fixed", (DL_FUNC) &_xmaxent_compute_response_curve_fixed, 7},
-    {"_xmaxent_clamp_grids", (DL_FUNC) &_xmaxent_clamp_grids, 3},
-    {"_xmaxent_compute_variable_ranges", (DL_FUNC) &_xmaxent_compute_variable_ranges, 1},
-    {"_xmaxent_compute_mess", (DL_FUNC) &_xmaxent_compute_mess, 3},
-    {"_xmaxent_compute_mess_range", (DL_FUNC) &_xmaxent_compute_mess_range, 3},
-    {"_xmaxent_compute_response_curve_deprecated", (DL_FUNC) &_xmaxent_compute_response_curve_deprecated, 5},
-    {"_xmaxent_compute_response_curve_fixed_deprecated", (DL_FUNC) &_xmaxent_compute_response_curve_fixed_deprecated, 7},
-    {"_xmaxent_eval_auc", (DL_FUNC) &_xmaxent_eval_auc, 2},
-    {"_xmaxent_eval_correlation", (DL_FUNC) &_xmaxent_eval_correlation, 2},
-    {"_xmaxent_eval_logloss", (DL_FUNC) &_xmaxent_eval_logloss, 2},
-    {"_xmaxent_eval_square_error", (DL_FUNC) &_xmaxent_eval_square_error, 2},
-    {"_xmaxent_eval_misclassification", (DL_FUNC) &_xmaxent_eval_misclassification, 2},
-    {"_xmaxent_eval_model", (DL_FUNC) &_xmaxent_eval_model, 2},
-    {"_xmaxent_project_raw", (DL_FUNC) &_xmaxent_project_raw, 3},
-    {"_xmaxent_project_cloglog", (DL_FUNC) &_xmaxent_project_cloglog, 3},
-    {"_xmaxent_project_logistic", (DL_FUNC) &_xmaxent_project_logistic, 3},
-    {"_xmaxent_extract_predictions_raw", (DL_FUNC) &_xmaxent_extract_predictions_raw, 5},
-    {"_xmaxent_project_raw_deprecated", (DL_FUNC) &_xmaxent_project_raw_deprecated, 3},
-    {"_xmaxent_project_cloglog_deprecated", (DL_FUNC) &_xmaxent_project_cloglog_deprecated, 3},
-    {"_xmaxent_project_logistic_deprecated", (DL_FUNC) &_xmaxent_project_logistic_deprecated, 3},
-    {"_xmaxent_extract_predictions_deprecated", (DL_FUNC) &_xmaxent_extract_predictions_deprecated, 5},
+    {"_xmaxentcpp_maxent_featured_space_create", (DL_FUNC) &_xmaxentcpp_maxent_featured_space_create, 4},
+    {"_xmaxentcpp_maxent_train", (DL_FUNC) &_xmaxentcpp_maxent_train, 5},
+    {"_xmaxentcpp_maxent_predict", (DL_FUNC) &_xmaxentcpp_maxent_predict, 2},
+    {"_xmaxentcpp_maxent_predict_env", (DL_FUNC) &_xmaxentcpp_maxent_predict_env, 2},
+    {"_xmaxentcpp_maxent_log_scores_cpp", (DL_FUNC) &_xmaxentcpp_maxent_log_scores_cpp, 2},
+    {"_xmaxentcpp_maxent_get_weights", (DL_FUNC) &_xmaxentcpp_maxent_get_weights, 1},
+    {"_xmaxentcpp_maxent_get_entropy", (DL_FUNC) &_xmaxentcpp_maxent_get_entropy, 1},
+    {"_xmaxentcpp_maxent_get_loss", (DL_FUNC) &_xmaxentcpp_maxent_get_loss, 1},
+    {"_xmaxentcpp_maxent_write_lambdas", (DL_FUNC) &_xmaxentcpp_maxent_write_lambdas, 2},
+    {"_xmaxentcpp_maxent_read_lambdas", (DL_FUNC) &_xmaxentcpp_maxent_read_lambdas, 2},
+    {"_xmaxentcpp_maxent_set_sample_expectations", (DL_FUNC) &_xmaxentcpp_maxent_set_sample_expectations, 3},
+    {"_xmaxentcpp_maxent_sequential_train", (DL_FUNC) &_xmaxentcpp_maxent_sequential_train, 8},
+    {"_xmaxentcpp_maxent_optimize", (DL_FUNC) &_xmaxentcpp_maxent_optimize, 12},
+    {"_xmaxentcpp_maxent_available_optimizers", (DL_FUNC) &_xmaxentcpp_maxent_available_optimizers, 0},
+    {"_xmaxentcpp_maxent_featured_space_info", (DL_FUNC) &_xmaxentcpp_maxent_featured_space_info, 1},
+    {"_xmaxentcpp_maxent_experiment_key_cpp", (DL_FUNC) &_xmaxentcpp_maxent_experiment_key_cpp, 1},
+    {"_xmaxentcpp_maxent_env_variable_names_cpp", (DL_FUNC) &_xmaxentcpp_maxent_env_variable_names_cpp, 1},
+    {"_xmaxentcpp_maxent_set_streaming_eval", (DL_FUNC) &_xmaxentcpp_maxent_set_streaming_eval, 2},
+    {"_xmaxentcpp_maxent_featured_space_from_callback", (DL_FUNC) &_xmaxentcpp_maxent_featured_space_from_callback, 14},
+    {"_xmaxentcpp_maxent_featured_space_from_spatraster_callback", (DL_FUNC) &_xmaxentcpp_maxent_featured_space_from_spatraster_callback, 17},
+    {"_xmaxentcpp_maxent_extract_occurrence_from_callback", (DL_FUNC) &_xmaxentcpp_maxent_extract_occurrence_from_callback, 6},
+    {"_xmaxentcpp_maxent_log_likelihood_cpp", (DL_FUNC) &_xmaxentcpp_maxent_log_likelihood_cpp, 1},
+    {"_xmaxentcpp_maxent_set_lambdas_cpp", (DL_FUNC) &_xmaxentcpp_maxent_set_lambdas_cpp, 2},
+    {"_xmaxentcpp_maxent_profile_data_cpp", (DL_FUNC) &_xmaxentcpp_maxent_profile_data_cpp, 2},
+    {"_xmaxentcpp_maxent_refit_unpenalized_cpp", (DL_FUNC) &_xmaxentcpp_maxent_refit_unpenalized_cpp, 3},
+    {"_xmaxentcpp_maxent_feature_meta_cpp", (DL_FUNC) &_xmaxentcpp_maxent_feature_meta_cpp, 1},
+    {"_xmaxentcpp_create_linear_feature", (DL_FUNC) &_xmaxentcpp_create_linear_feature, 4},
+    {"_xmaxentcpp_create_quadratic_feature", (DL_FUNC) &_xmaxentcpp_create_quadratic_feature, 4},
+    {"_xmaxentcpp_create_product_feature", (DL_FUNC) &_xmaxentcpp_create_product_feature, 7},
+    {"_xmaxentcpp_create_threshold_feature", (DL_FUNC) &_xmaxentcpp_create_threshold_feature, 3},
+    {"_xmaxentcpp_create_hinge_feature", (DL_FUNC) &_xmaxentcpp_create_hinge_feature, 5},
+    {"_xmaxentcpp_feature_eval", (DL_FUNC) &_xmaxentcpp_feature_eval, 2},
+    {"_xmaxentcpp_feature_get_info", (DL_FUNC) &_xmaxentcpp_feature_get_info, 1},
+    {"_xmaxentcpp_generate_features", (DL_FUNC) &_xmaxentcpp_generate_features, 9},
+    {"_xmaxentcpp_create_binary_feature", (DL_FUNC) &_xmaxentcpp_create_binary_feature, 3},
+    {"_xmaxentcpp_grid_read_asc", (DL_FUNC) &_xmaxentcpp_grid_read_asc, 1},
+    {"_xmaxentcpp_grid_write_asc", (DL_FUNC) &_xmaxentcpp_grid_write_asc, 3},
+    {"_xmaxentcpp_grid_read_file", (DL_FUNC) &_xmaxentcpp_grid_read_file, 1},
+    {"_xmaxentcpp_grid_float_info", (DL_FUNC) &_xmaxentcpp_grid_float_info, 1},
+    {"_xmaxentcpp_grid_float_to_matrix", (DL_FUNC) &_xmaxentcpp_grid_float_to_matrix, 1},
+    {"_xmaxentcpp_grid_float_from_matrix", (DL_FUNC) &_xmaxentcpp_grid_float_from_matrix, 6},
+    {"_xmaxentcpp_csv_open", (DL_FUNC) &_xmaxentcpp_csv_open, 2},
+    {"_xmaxentcpp_csv_headers", (DL_FUNC) &_xmaxentcpp_csv_headers, 1},
+    {"_xmaxentcpp_csv_next_record", (DL_FUNC) &_xmaxentcpp_csv_next_record, 1},
+    {"_xmaxentcpp_csv_read_double_column", (DL_FUNC) &_xmaxentcpp_csv_read_double_column, 2},
+    {"_xmaxentcpp_csv_close", (DL_FUNC) &_xmaxentcpp_csv_close, 1},
+    {"_xmaxentcpp_csv_writer_open", (DL_FUNC) &_xmaxentcpp_csv_writer_open, 3},
+    {"_xmaxentcpp_csv_writer_print", (DL_FUNC) &_xmaxentcpp_csv_writer_print, 3},
+    {"_xmaxentcpp_csv_writer_print_double", (DL_FUNC) &_xmaxentcpp_csv_writer_print_double, 3},
+    {"_xmaxentcpp_csv_writer_println", (DL_FUNC) &_xmaxentcpp_csv_writer_println, 1},
+    {"_xmaxentcpp_csv_writer_close", (DL_FUNC) &_xmaxentcpp_csv_writer_close, 1},
+    {"_xmaxentcpp_create_layer", (DL_FUNC) &_xmaxentcpp_create_layer, 2},
+    {"_xmaxentcpp_get_layer_info", (DL_FUNC) &_xmaxentcpp_get_layer_info, 1},
+    {"_xmaxentcpp_layer_name_from_path", (DL_FUNC) &_xmaxentcpp_layer_name_from_path, 1},
+    {"_xmaxentcpp_create_grid_dimension", (DL_FUNC) &_xmaxentcpp_create_grid_dimension, 5},
+    {"_xmaxentcpp_get_grid_dimension_info", (DL_FUNC) &_xmaxentcpp_get_grid_dimension_info, 1},
+    {"_xmaxentcpp_coords_to_rowcol", (DL_FUNC) &_xmaxentcpp_coords_to_rowcol, 3},
+    {"_xmaxentcpp_create_sample", (DL_FUNC) &_xmaxentcpp_create_sample, 6},
+    {"_xmaxentcpp_get_sample_info", (DL_FUNC) &_xmaxentcpp_get_sample_info, 1},
+    {"_xmaxentcpp_sample_set_feature", (DL_FUNC) &_xmaxentcpp_sample_set_feature, 3},
+    {"_xmaxentcpp_sample_get_feature", (DL_FUNC) &_xmaxentcpp_sample_get_feature, 3},
+    {"_xmaxentcpp_create_grid_float", (DL_FUNC) &_xmaxentcpp_create_grid_float, 3},
+    {"_xmaxentcpp_grid_get_value", (DL_FUNC) &_xmaxentcpp_grid_get_value, 3},
+    {"_xmaxentcpp_grid_set_value", (DL_FUNC) &_xmaxentcpp_grid_set_value, 4},
+    {"_xmaxentcpp_grid_has_data", (DL_FUNC) &_xmaxentcpp_grid_has_data, 3},
+    {"_xmaxentcpp_grid_to_matrix", (DL_FUNC) &_xmaxentcpp_grid_to_matrix, 1},
+    {"_xmaxentcpp_grid_get_values_batch", (DL_FUNC) &_xmaxentcpp_grid_get_values_batch, 3},
+    {"_xmaxentcpp_grid_from_matrix", (DL_FUNC) &_xmaxentcpp_grid_from_matrix, 2},
+    {"_xmaxentcpp_compute_permutation_importance", (DL_FUNC) &_xmaxentcpp_compute_permutation_importance, 8},
+    {"_xmaxentcpp_compute_percent_contribution", (DL_FUNC) &_xmaxentcpp_compute_percent_contribution, 2},
+    {"_xmaxentcpp_compute_response_curve", (DL_FUNC) &_xmaxentcpp_compute_response_curve, 5},
+    {"_xmaxentcpp_compute_response_curve_fixed", (DL_FUNC) &_xmaxentcpp_compute_response_curve_fixed, 7},
+    {"_xmaxentcpp_clamp_grids", (DL_FUNC) &_xmaxentcpp_clamp_grids, 3},
+    {"_xmaxentcpp_compute_variable_ranges", (DL_FUNC) &_xmaxentcpp_compute_variable_ranges, 1},
+    {"_xmaxentcpp_compute_mess", (DL_FUNC) &_xmaxentcpp_compute_mess, 3},
+    {"_xmaxentcpp_compute_mess_range", (DL_FUNC) &_xmaxentcpp_compute_mess_range, 3},
+    {"_xmaxentcpp_compute_response_curve_deprecated", (DL_FUNC) &_xmaxentcpp_compute_response_curve_deprecated, 5},
+    {"_xmaxentcpp_compute_response_curve_fixed_deprecated", (DL_FUNC) &_xmaxentcpp_compute_response_curve_fixed_deprecated, 7},
+    {"_xmaxentcpp_eval_auc", (DL_FUNC) &_xmaxentcpp_eval_auc, 2},
+    {"_xmaxentcpp_eval_correlation", (DL_FUNC) &_xmaxentcpp_eval_correlation, 2},
+    {"_xmaxentcpp_eval_logloss", (DL_FUNC) &_xmaxentcpp_eval_logloss, 2},
+    {"_xmaxentcpp_eval_square_error", (DL_FUNC) &_xmaxentcpp_eval_square_error, 2},
+    {"_xmaxentcpp_eval_misclassification", (DL_FUNC) &_xmaxentcpp_eval_misclassification, 2},
+    {"_xmaxentcpp_eval_model", (DL_FUNC) &_xmaxentcpp_eval_model, 2},
+    {"_xmaxentcpp_project_raw", (DL_FUNC) &_xmaxentcpp_project_raw, 3},
+    {"_xmaxentcpp_project_cloglog", (DL_FUNC) &_xmaxentcpp_project_cloglog, 3},
+    {"_xmaxentcpp_project_logistic", (DL_FUNC) &_xmaxentcpp_project_logistic, 3},
+    {"_xmaxentcpp_extract_predictions_raw", (DL_FUNC) &_xmaxentcpp_extract_predictions_raw, 5},
+    {"_xmaxentcpp_project_raw_deprecated", (DL_FUNC) &_xmaxentcpp_project_raw_deprecated, 3},
+    {"_xmaxentcpp_project_cloglog_deprecated", (DL_FUNC) &_xmaxentcpp_project_cloglog_deprecated, 3},
+    {"_xmaxentcpp_project_logistic_deprecated", (DL_FUNC) &_xmaxentcpp_project_logistic_deprecated, 3},
+    {"_xmaxentcpp_extract_predictions_deprecated", (DL_FUNC) &_xmaxentcpp_extract_predictions_deprecated, 5},
     {NULL, NULL, 0}
 };
 
-RcppExport void R_init_xmaxent(DllInfo *dll) {
+RcppExport void R_init_xmaxentcpp(DllInfo *dll) {
     R_registerRoutines(dll, NULL, CallEntries, NULL, NULL);
     R_useDynamicSymbols(dll, FALSE);
 }

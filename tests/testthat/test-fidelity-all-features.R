@@ -48,7 +48,7 @@
 # --- J.1  Quadratic-only training -------------------------------------------
 
 test_that("Group J: quadratic-only model trains and converges", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- .build_asym_model(types = c("linear", "quadratic"),
                            n_thresholds = 0L, n_hinges = 0L)
@@ -61,7 +61,7 @@ test_that("Group J: quadratic-only model trains and converges", {
 })
 
 test_that("Group J: quadratic-only model predictions are finite and non-negative", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m  <- .build_asym_model(types = c("linear", "quadratic"),
                             n_thresholds = 0L, n_hinges = 0L)
@@ -83,7 +83,7 @@ test_that("Group J: quadratic-only model predictions are finite and non-negative
 # --- J.2  Threshold-only training -------------------------------------------
 
 test_that("Group J: threshold model trains and converges", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- .build_asym_model(types = c("linear", "threshold"),
                            n_thresholds = 5L, n_hinges = 0L)
@@ -96,7 +96,7 @@ test_that("Group J: threshold model trains and converges", {
 })
 
 test_that("Group J: threshold model predictions are finite and non-negative", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m  <- .build_asym_model(types = c("linear", "threshold"),
                             n_thresholds = 5L, n_hinges = 0L)
@@ -118,7 +118,7 @@ test_that("Group J: threshold model predictions are finite and non-negative", {
 # --- J.3  Hinge-only training -----------------------------------------------
 
 test_that("Group J: hinge model trains and converges", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- .build_asym_model(types = c("linear", "hinge"),
                            n_thresholds = 0L, n_hinges = 5L)
@@ -135,7 +135,7 @@ test_that("Group J: hinge model trains and converges", {
 })
 
 test_that("Group J: hinge model predictions are finite and non-negative", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m  <- .build_asym_model(types = c("linear", "hinge"),
                             n_thresholds = 0L, n_hinges = 5L)
@@ -157,7 +157,7 @@ test_that("Group J: hinge model predictions are finite and non-negative", {
 # --- J.4  Product-only training ---------------------------------------------
 
 test_that("Group J: product model trains and converges", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- .build_asym_model(types = c("linear", "product"),
                            n_thresholds = 0L, n_hinges = 0L)
@@ -172,7 +172,7 @@ test_that("Group J: product model trains and converges", {
 })
 
 test_that("Group J: product model predictions are finite and non-negative", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m  <- .build_asym_model(types = c("linear", "product"),
                             n_thresholds = 0L, n_hinges = 0L)
@@ -198,7 +198,7 @@ test_that("Group J: product model predictions are finite and non-negative", {
 # --- K.1  Quadratic feature clamping ----------------------------------------
 
 test_that("Group K: quadratic model clamping — out-of-range matches boundary", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- .build_asym_model(types = c("linear", "quadratic"),
                            n_thresholds = 0L, n_hinges = 0L)
@@ -228,7 +228,7 @@ test_that("Group K: quadratic model clamping — out-of-range matches boundary",
 })
 
 test_that("Group K: quadratic model clamping — above-range matches max boundary", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- .build_asym_model(types = c("linear", "quadratic"),
                            n_thresholds = 0L, n_hinges = 0L)
@@ -260,7 +260,7 @@ test_that("Group K: quadratic model clamping — above-range matches max boundar
 # --- K.2  Product feature clamping ------------------------------------------
 
 test_that("Group K: product model clamping — out-of-range matches boundary", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- .build_asym_model(types = c("linear", "product"),
                            n_thresholds = 0L, n_hinges = 0L)
@@ -292,7 +292,7 @@ test_that("Group K: product model clamping — out-of-range matches boundary", {
 # --- K.3  Hinge feature clamping --------------------------------------------
 
 test_that("Group K: hinge model clamping — out-of-range matches boundary", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- .build_asym_model(types = c("linear", "hinge"),
                            n_thresholds = 0L, n_hinges = 3L)
@@ -322,7 +322,7 @@ test_that("Group K: hinge model clamping — out-of-range matches boundary", {
 })
 
 test_that("Group K: hinge model clamping — above-range matches max boundary", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- .build_asym_model(types = c("linear", "hinge"),
                            n_thresholds = 0L, n_hinges = 3L)
@@ -354,7 +354,7 @@ test_that("Group K: hinge model clamping — above-range matches max boundary", 
 # --- K.4  Threshold feature clamping ----------------------------------------
 
 test_that("Group K: threshold model clamping — extreme values stay in [0,1] cloglog", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- .build_asym_model(types = c("linear", "threshold"),
                            n_thresholds = 5L, n_hinges = 0L)
@@ -378,7 +378,7 @@ test_that("Group K: threshold model clamping — extreme values stay in [0,1] cl
 # --- K.5  All-type model cloglog bounds -------------------------------------
 
 test_that("Group K: all-type model cloglog stays in [0,1] for extreme env", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- .build_asym_model(
         types = c("linear", "quadratic", "product", "threshold", "hinge"),
@@ -405,7 +405,7 @@ test_that("Group K: all-type model cloglog stays in [0,1] for extreme env", {
 # ===========================================================================
 
 test_that("Group L: L+Q lambda round-trip preserves lambda values", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- .build_asym_model(types = c("linear", "quadratic"),
                            n_thresholds = 0L, n_hinges = 0L)
@@ -439,7 +439,7 @@ test_that("Group L: L+Q lambda round-trip preserves lambda values", {
 })
 
 test_that("Group L: L+Q+P lambda round-trip preserves lambda values", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- .build_asym_model(types = c("linear", "quadratic", "product"),
                            n_thresholds = 0L, n_hinges = 0L)
@@ -473,7 +473,7 @@ test_that("Group L: L+Q+P lambda round-trip preserves lambda values", {
 })
 
 test_that("Group L: L+T+H lambda round-trip preserves entropy and normalizers", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- .build_asym_model(types = c("linear", "threshold", "hinge"),
                            n_thresholds = 3L, n_hinges = 3L)
@@ -512,7 +512,7 @@ test_that("Group L: L+T+H lambda round-trip preserves entropy and normalizers", 
 })
 
 test_that("Group L: all-type lambda round-trip preserves lambda values and validity", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- .build_asym_model(
         types = c("linear", "quadratic", "product", "threshold", "hinge"),
@@ -567,7 +567,7 @@ test_that("Group L: all-type lambda round-trip preserves lambda values and valid
 # ===========================================================================
 
 test_that("Group M: all-type model trains with correct feature count", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- .build_asym_model(
         types = c("linear", "quadratic", "product", "threshold", "hinge"),
@@ -582,7 +582,7 @@ test_that("Group M: all-type model trains with correct feature count", {
 })
 
 test_that("Group M: all-type model has all feature types present", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- .build_asym_model(
         types = c("linear", "quadratic", "product", "threshold", "hinge"),
@@ -598,7 +598,7 @@ test_that("Group M: all-type model has all feature types present", {
 })
 
 test_that("Group M: all-type model converges with finite loss and entropy", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- .build_asym_model(
         types = c("linear", "quadratic", "product", "threshold", "hinge"),
@@ -611,7 +611,7 @@ test_that("Group M: all-type model converges with finite loss and entropy", {
 })
 
 test_that("Group M: all-type model weights sum to ~1", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- .build_asym_model(
         types = c("linear", "quadratic", "product", "threshold", "hinge"),
@@ -622,7 +622,7 @@ test_that("Group M: all-type model weights sum to ~1", {
 })
 
 test_that("Group M: all-type model raw_java bounded by [0,1] in-range", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- .build_asym_model(
         types = c("linear", "quadratic", "product", "threshold", "hinge"),
@@ -645,7 +645,7 @@ test_that("Group M: all-type model raw_java bounded by [0,1] in-range", {
 })
 
 test_that("Group M: all-type model training loss <= initial uniform loss", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     d <- asym_fixture()
 
@@ -669,7 +669,7 @@ test_that("Group M: all-type model training loss <= initial uniform loss", {
 })
 
 test_that("Group M: sequential_fit on all-type model matches maxent_fit loss", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     d <- asym_fixture()
 

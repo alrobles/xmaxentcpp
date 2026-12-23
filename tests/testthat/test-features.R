@@ -1,5 +1,5 @@
 test_that("LinearFeature creation and evaluation work", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     vals <- c(0.0, 5.0, 10.0, 3.0)
     f <- maxent_linear_feature(vals, "temperature", min_val = 0.0, max_val = 10.0)
@@ -13,7 +13,7 @@ test_that("LinearFeature creation and evaluation work", {
 })
 
 test_that("LinearFeature auto-computes min/max", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     vals <- c(2.0, 4.0, 6.0, 8.0)
     f <- maxent_linear_feature(vals, "temp")  # no min_val/max_val
@@ -25,7 +25,7 @@ test_that("LinearFeature auto-computes min/max", {
 })
 
 test_that("LinearFeature min == max returns 0", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     vals <- c(5.0, 5.0, 5.0)
     f <- maxent_linear_feature(vals, "constant", min_val = 5.0, max_val = 5.0)
@@ -34,7 +34,7 @@ test_that("LinearFeature min == max returns 0", {
 })
 
 test_that("QuadraticFeature creation and evaluation work", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     vals <- c(0.0, 5.0, 10.0)
     f <- maxent_quadratic_feature(vals, "temperature_sq", min_val = 0.0, max_val = 10.0)
@@ -46,7 +46,7 @@ test_that("QuadraticFeature creation and evaluation work", {
 })
 
 test_that("QuadraticFeature min == max returns 0", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     vals <- c(3.0, 3.0)
     f <- maxent_quadratic_feature(vals, "flat_sq", min_val = 3.0, max_val = 3.0)
@@ -54,7 +54,7 @@ test_that("QuadraticFeature min == max returns 0", {
 })
 
 test_that("ProductFeature creation and evaluation work", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     v1 <- c(0.0, 5.0, 10.0)
     v2 <- c(0.0, 2.0, 4.0)
@@ -69,7 +69,7 @@ test_that("ProductFeature creation and evaluation work", {
 })
 
 test_that("ProductFeature auto-computes min/max", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     v1 <- c(0.0, 5.0, 10.0)
     v2 <- c(100.0, 200.0, 150.0)
@@ -81,7 +81,7 @@ test_that("ProductFeature auto-computes min/max", {
 })
 
 test_that("ProductFeature mismatched lengths raise error", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     expect_error(
         maxent_product_feature(c(1, 2, 3), c(1, 2), "bad"),
@@ -90,7 +90,7 @@ test_that("ProductFeature mismatched lengths raise error", {
 })
 
 test_that("ThresholdFeature creation and evaluation work", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     vals <- c(1.0, 5.0, 10.0, 5.0)
     f <- maxent_threshold_feature(vals, "temp_threshold", threshold = 5.0)
@@ -103,7 +103,7 @@ test_that("ThresholdFeature creation and evaluation work", {
 })
 
 test_that("HingeFeature (forward) creation and evaluation work", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     vals <- c(0.0, 5.0, 10.0, 3.0)
     f <- maxent_hinge_feature(vals, "temp_hinge", min_knot = 2.0, max_knot = 8.0)
@@ -116,7 +116,7 @@ test_that("HingeFeature (forward) creation and evaluation work", {
 })
 
 test_that("HingeFeature (reverse) creation and evaluation work", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     vals <- c(0.0, 5.0, 10.0, 8.0)
     f <- maxent_hinge_feature(vals, "temp_rev_hinge",
@@ -131,7 +131,7 @@ test_that("HingeFeature (reverse) creation and evaluation work", {
 })
 
 test_that("HingeFeature invalid knots raise error", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     expect_error(
         maxent_hinge_feature(c(1, 2, 3), "bad", min_knot = 5, max_knot = 3),
@@ -140,7 +140,7 @@ test_that("HingeFeature invalid knots raise error", {
 })
 
 test_that("feature_get_info returns correct metadata", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     vals <- c(0.0, 5.0, 10.0)
     f <- maxent_linear_feature(vals, "my_feature", min_val = 0.0, max_val = 10.0)
@@ -155,7 +155,7 @@ test_that("feature_get_info returns correct metadata", {
 })
 
 test_that("maxent_feature_eval validates index bounds", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     f <- maxent_linear_feature(c(0, 5, 10), "temp")
 
@@ -166,7 +166,7 @@ test_that("maxent_feature_eval validates index bounds", {
 })
 
 test_that("maxent_generate_features generates expected number of features", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     data <- list(
         temperature   = c(15.0, 20.0, 25.0, 18.0, 22.0),
@@ -189,7 +189,7 @@ test_that("maxent_generate_features generates expected number of features", {
 })
 
 test_that("maxent_generate_features: all types", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     data <- list(
         temp = c(10.0, 20.0, 30.0),
@@ -218,7 +218,7 @@ test_that("maxent_generate_features: all types", {
 })
 
 test_that("maxent_generate_features: single variable, linear only", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     data <- list(elevation = c(100.0, 500.0, 1000.0))
     features <- maxent_generate_features(data, types = "linear",
@@ -228,7 +228,7 @@ test_that("maxent_generate_features: single variable, linear only", {
 })
 
 test_that("maxent_generate_features: unnamed list raises error", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     expect_error(
         maxent_generate_features(list(c(1, 2, 3))),

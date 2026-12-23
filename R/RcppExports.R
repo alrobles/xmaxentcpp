@@ -19,7 +19,7 @@
 #' @return External pointer to a FeaturedSpace object.
 #' @export
 maxent_featured_space_create <- function(num_points, sample_indices, feature_ptrs, bias_weights = numeric(0)) {
-    .Call(`_xmaxent_maxent_featured_space_create`, num_points, sample_indices, feature_ptrs, bias_weights)
+    .Call(`_xmaxentcpp_maxent_featured_space_create`, num_points, sample_indices, feature_ptrs, bias_weights)
 }
 
 #' Train a FeaturedSpace model
@@ -35,7 +35,7 @@ maxent_featured_space_create <- function(num_points, sample_indices, feature_ptr
 #'   \code{iterations}, \code{converged}, \code{lambdas}.
 #' @export
 maxent_train <- function(fs_ptr, max_iter = 500L, convergence = 1e-5, beta_multiplier = 1.0, min_deviation = 0.001) {
-    .Call(`_xmaxent_maxent_train`, fs_ptr, max_iter, convergence, beta_multiplier, min_deviation)
+    .Call(`_xmaxentcpp_maxent_train`, fs_ptr, max_iter, convergence, beta_multiplier, min_deviation)
 }
 
 #' Predict with a trained FeaturedSpace model
@@ -49,7 +49,7 @@ maxent_train <- function(fs_ptr, max_iter = 500L, convergence = 1e-5, beta_multi
 #' @return Numeric vector of raw scores (unnormalized).
 #' @export
 maxent_predict <- function(fs_ptr, new_data) {
-    .Call(`_xmaxent_maxent_predict`, fs_ptr, new_data)
+    .Call(`_xmaxentcpp_maxent_predict`, fs_ptr, new_data)
 }
 
 #' Predict from raw environmental variables
@@ -69,11 +69,11 @@ maxent_predict <- function(fs_ptr, new_data) {
 #' @return Numeric vector of raw (unnormalized) scores.
 #' @export
 maxent_predict_env <- function(fs_ptr, env) {
-    .Call(`_xmaxent_maxent_predict_env`, fs_ptr, env)
+    .Call(`_xmaxentcpp_maxent_predict_env`, fs_ptr, env)
 }
 
 maxent_log_scores_cpp <- function(fs_ptr, env) {
-    .Call(`_xmaxent_maxent_log_scores_cpp`, fs_ptr, env)
+    .Call(`_xmaxentcpp_maxent_log_scores_cpp`, fs_ptr, env)
 }
 
 #' Get current distribution weights from a FeaturedSpace
@@ -82,7 +82,7 @@ maxent_log_scores_cpp <- function(fs_ptr, env) {
 #' @return Numeric vector of normalized weights (sums to 1).
 #' @export
 maxent_get_weights <- function(fs_ptr) {
-    .Call(`_xmaxent_maxent_get_weights`, fs_ptr)
+    .Call(`_xmaxentcpp_maxent_get_weights`, fs_ptr)
 }
 
 #' Get entropy of a FeaturedSpace distribution
@@ -91,7 +91,7 @@ maxent_get_weights <- function(fs_ptr) {
 #' @return Shannon entropy (non-negative scalar).
 #' @export
 maxent_get_entropy <- function(fs_ptr) {
-    .Call(`_xmaxent_maxent_get_entropy`, fs_ptr)
+    .Call(`_xmaxentcpp_maxent_get_entropy`, fs_ptr)
 }
 
 #' Get current loss of a FeaturedSpace
@@ -100,7 +100,7 @@ maxent_get_entropy <- function(fs_ptr) {
 #' @return Scalar loss value (negative log-likelihood).
 #' @export
 maxent_get_loss <- function(fs_ptr) {
-    .Call(`_xmaxent_maxent_get_loss`, fs_ptr)
+    .Call(`_xmaxentcpp_maxent_get_loss`, fs_ptr)
 }
 
 #' Write feature lambdas to a file
@@ -113,7 +113,7 @@ maxent_get_loss <- function(fs_ptr) {
 #' @return Called for side effects; returns invisibly.
 #' @export
 maxent_write_lambdas <- function(fs_ptr, filename) {
-    invisible(.Call(`_xmaxent_maxent_write_lambdas`, fs_ptr, filename))
+    invisible(.Call(`_xmaxentcpp_maxent_write_lambdas`, fs_ptr, filename))
 }
 
 #' Read feature lambdas from a file
@@ -126,7 +126,7 @@ maxent_write_lambdas <- function(fs_ptr, filename) {
 #' @return Called for side effects; returns invisibly.
 #' @export
 maxent_read_lambdas <- function(fs_ptr, filename) {
-    invisible(.Call(`_xmaxent_maxent_read_lambdas`, fs_ptr, filename))
+    invisible(.Call(`_xmaxentcpp_maxent_read_lambdas`, fs_ptr, filename))
 }
 
 #' Set sample expectations for a FeaturedSpace
@@ -140,7 +140,7 @@ maxent_read_lambdas <- function(fs_ptr, filename) {
 #' @return Called for side effects; returns invisibly.
 #' @export
 maxent_set_sample_expectations <- function(fs_ptr, beta_multiplier = 1.0, min_deviation = 0.001) {
-    invisible(.Call(`_xmaxent_maxent_set_sample_expectations`, fs_ptr, beta_multiplier, min_deviation))
+    invisible(.Call(`_xmaxentcpp_maxent_set_sample_expectations`, fs_ptr, beta_multiplier, min_deviation))
 }
 
 #' Train a FeaturedSpace with the Sequential optimizer (trajectory-capable)
@@ -173,7 +173,7 @@ maxent_set_sample_expectations <- function(fs_ptr, beta_multiplier = 1.0, min_de
 #'   one row per requested checkpoint that was actually reached.
 #' @keywords internal
 maxent_sequential_train <- function(fs_ptr, max_iter = 500L, convergence = 1e-5, beta_multiplier = 1.0, min_deviation = 0.001, parallel_update_frequency = 10L, disable_convergence_test = FALSE, trajectory_iterations = as.integer( c())) {
-    .Call(`_xmaxent_maxent_sequential_train`, fs_ptr, max_iter, convergence, beta_multiplier, min_deviation, parallel_update_frequency, disable_convergence_test, trajectory_iterations)
+    .Call(`_xmaxentcpp_maxent_sequential_train`, fs_ptr, max_iter, convergence, beta_multiplier, min_deviation, parallel_update_frequency, disable_convergence_test, trajectory_iterations)
 }
 
 #' Optimise a FeaturedSpace with a pluggable optimizer backend
@@ -208,7 +208,7 @@ maxent_sequential_train <- function(fs_ptr, max_iter = 500L, convergence = 1e-5,
 #'   \code{unpenalized_loss} and \code{penalty}.
 #' @keywords internal
 maxent_optimize <- function(fs_ptr, optimizer = "sequential", max_iter = 500L, convergence = 1e-5, beta_multiplier = 1.0, min_deviation = 0.001, parallel_update_frequency = 10L, disable_convergence_test = FALSE, lbfgs_memory = 10L, gradient_tolerance = 1e-6, trajectory_iterations = as.integer( c()), groups = as.integer( c())) {
-    .Call(`_xmaxent_maxent_optimize`, fs_ptr, optimizer, max_iter, convergence, beta_multiplier, min_deviation, parallel_update_frequency, disable_convergence_test, lbfgs_memory, gradient_tolerance, trajectory_iterations, groups)
+    .Call(`_xmaxentcpp_maxent_optimize`, fs_ptr, optimizer, max_iter, convergence, beta_multiplier, min_deviation, parallel_update_frequency, disable_convergence_test, lbfgs_memory, gradient_tolerance, trajectory_iterations, groups)
 }
 
 #' List available optimizer backends
@@ -218,7 +218,7 @@ maxent_optimize <- function(fs_ptr, optimizer = "sequential", max_iter = 500L, c
 #'   \code{maxent_fit()}.
 #' @export
 maxent_available_optimizers <- function() {
-    .Call(`_xmaxent_maxent_available_optimizers`)
+    .Call(`_xmaxentcpp_maxent_available_optimizers`)
 }
 
 #' Get FeaturedSpace metadata
@@ -228,7 +228,7 @@ maxent_available_optimizers <- function() {
 #'   density_normalizer, linear_predictor_normalizer, has_bias.
 #' @export
 maxent_featured_space_info <- function(fs_ptr) {
-    .Call(`_xmaxent_maxent_featured_space_info`, fs_ptr)
+    .Call(`_xmaxentcpp_maxent_featured_space_info`, fs_ptr)
 }
 
 #' Experiment fingerprint of a FeaturedSpace
@@ -240,7 +240,7 @@ maxent_featured_space_info <- function(fs_ptr) {
 #' @return A 16-hex-digit string.
 #' @keywords internal
 maxent_experiment_key_cpp <- function(fs_ptr) {
-    .Call(`_xmaxent_maxent_experiment_key_cpp`, fs_ptr)
+    .Call(`_xmaxentcpp_maxent_experiment_key_cpp`, fs_ptr)
 }
 
 #' Ordered training environmental variable names of a FeaturedSpace
@@ -253,7 +253,7 @@ maxent_experiment_key_cpp <- function(fs_ptr) {
 #' @return Character vector, possibly empty.
 #' @keywords internal
 maxent_env_variable_names_cpp <- function(fs_ptr) {
-    .Call(`_xmaxent_maxent_env_variable_names_cpp`, fs_ptr)
+    .Call(`_xmaxentcpp_maxent_env_variable_names_cpp`, fs_ptr)
 }
 
 #' Enable or disable streaming-eval mode on a FeaturedSpace
@@ -263,7 +263,7 @@ maxent_env_variable_names_cpp <- function(fs_ptr) {
 #' @return Called for side effects; returns invisibly.
 #' @keywords internal
 maxent_set_streaming_eval <- function(fs_ptr, enabled = TRUE) {
-    invisible(.Call(`_xmaxent_maxent_set_streaming_eval`, fs_ptr, enabled))
+    invisible(.Call(`_xmaxentcpp_maxent_set_streaming_eval`, fs_ptr, enabled))
 }
 
 #' Create a FeaturedSpace from a streaming background provider
@@ -306,7 +306,7 @@ maxent_set_streaming_eval <- function(fs_ptr, enabled = TRUE) {
 #' @return External pointer to a \code{FeaturedSpace} object.
 #' @export
 maxent_featured_space_from_callback <- function(num_points, num_layers, layer_names, sample_indices, feature_types, n_thresholds, n_hinges, next_tile_fn, reset_fn, use_cache = TRUE, n_isplines = 5L, smooth_width = 1.0, n_spline_knots = 5L, monotone = as.integer( c())) {
-    .Call(`_xmaxent_maxent_featured_space_from_callback`, num_points, num_layers, layer_names, sample_indices, feature_types, n_thresholds, n_hinges, next_tile_fn, reset_fn, use_cache, n_isplines, smooth_width, n_spline_knots, monotone)
+    .Call(`_xmaxentcpp_maxent_featured_space_from_callback`, num_points, num_layers, layer_names, sample_indices, feature_types, n_thresholds, n_hinges, next_tile_fn, reset_fn, use_cache, n_isplines, smooth_width, n_spline_knots, monotone)
 }
 
 #' Create a FeaturedSpace from a terra SpatRaster callback stream
@@ -337,7 +337,7 @@ maxent_featured_space_from_callback <- function(num_points, num_layers, layer_na
 #' @return External pointer to a FeaturedSpace object.
 #' @keywords internal
 maxent_featured_space_from_spatraster_callback <- function(preserved_rast, rast_xptr, num_points, num_layers, layer_names, sample_indices, feature_types, n_thresholds, n_hinges, next_tile_fn, reset_fn, enable_streaming_eval = TRUE, use_cache = TRUE, n_isplines = 5L, smooth_width = 1.0, n_spline_knots = 5L, monotone = as.integer( c())) {
-    .Call(`_xmaxent_maxent_featured_space_from_spatraster_callback`, preserved_rast, rast_xptr, num_points, num_layers, layer_names, sample_indices, feature_types, n_thresholds, n_hinges, next_tile_fn, reset_fn, enable_streaming_eval, use_cache, n_isplines, smooth_width, n_spline_knots, monotone)
+    .Call(`_xmaxentcpp_maxent_featured_space_from_spatraster_callback`, preserved_rast, rast_xptr, num_points, num_layers, layer_names, sample_indices, feature_types, n_thresholds, n_hinges, next_tile_fn, reset_fn, enable_streaming_eval, use_cache, n_isplines, smooth_width, n_spline_knots, monotone)
 }
 
 #' Extract occurrence environmental values from a callback stream
@@ -354,7 +354,7 @@ maxent_featured_space_from_spatraster_callback <- function(preserved_rast, rast_
 #' @return Numeric matrix with one row per requested occurrence index.
 #' @keywords internal
 maxent_extract_occurrence_from_callback <- function(num_points, num_layers, occurrence_indices, next_tile_fn, reset_fn, preserved_rast = NULL) {
-    .Call(`_xmaxent_maxent_extract_occurrence_from_callback`, num_points, num_layers, occurrence_indices, next_tile_fn, reset_fn, preserved_rast)
+    .Call(`_xmaxentcpp_maxent_extract_occurrence_from_callback`, num_points, num_layers, occurrence_indices, next_tile_fn, reset_fn, preserved_rast)
 }
 
 #' Exact multinomial log-likelihood of the fitted distribution
@@ -367,7 +367,7 @@ maxent_extract_occurrence_from_callback <- function(num_points, num_layers, occu
 #' @return Scalar log-likelihood (\code{-Inf} if any presence weight is 0).
 #' @keywords internal
 maxent_log_likelihood_cpp <- function(fs_ptr) {
-    .Call(`_xmaxent_maxent_log_likelihood_cpp`, fs_ptr)
+    .Call(`_xmaxentcpp_maxent_log_likelihood_cpp`, fs_ptr)
 }
 
 #' Set all feature lambdas on a FeaturedSpace
@@ -379,11 +379,11 @@ maxent_log_likelihood_cpp <- function(fs_ptr) {
 #' @param lambdas Numeric vector of length num_features.
 #' @keywords internal
 maxent_set_lambdas_cpp <- function(fs_ptr, lambdas) {
-    invisible(.Call(`_xmaxent_maxent_set_lambdas_cpp`, fs_ptr, lambdas))
+    invisible(.Call(`_xmaxentcpp_maxent_set_lambdas_cpp`, fs_ptr, lambdas))
 }
 
 maxent_profile_data_cpp <- function(fs_ptr, active) {
-    .Call(`_xmaxent_maxent_profile_data_cpp`, fs_ptr, active)
+    .Call(`_xmaxentcpp_maxent_profile_data_cpp`, fs_ptr, active)
 }
 
 #' Relaxed (unpenalized) refit on the active set of the current lambdas
@@ -399,7 +399,7 @@ maxent_profile_data_cpp <- function(fs_ptr, active) {
 #'   \code{vcov}, \code{se}, \code{rank}, \code{active}.
 #' @keywords internal
 maxent_refit_unpenalized_cpp <- function(fs_ptr, max_iter = 200L, gradient_tolerance = 1e-8) {
-    .Call(`_xmaxent_maxent_refit_unpenalized_cpp`, fs_ptr, max_iter, gradient_tolerance)
+    .Call(`_xmaxentcpp_maxent_refit_unpenalized_cpp`, fs_ptr, max_iter, gradient_tolerance)
 }
 
 #' Per-feature metadata table
@@ -409,7 +409,7 @@ maxent_refit_unpenalized_cpp <- function(fs_ptr, max_iter = 200L, gradient_toler
 #'   sign_constraint and requires_group per feature.
 #' @keywords internal
 maxent_feature_meta_cpp <- function(fs_ptr) {
-    .Call(`_xmaxent_maxent_feature_meta_cpp`, fs_ptr)
+    .Call(`_xmaxentcpp_maxent_feature_meta_cpp`, fs_ptr)
 }
 
 #' Create a LinearFeature object
@@ -424,7 +424,7 @@ maxent_feature_meta_cpp <- function(fs_ptr) {
 #' @return External pointer to LinearFeature object
 #' @export
 create_linear_feature <- function(values, name, min_val, max_val) {
-    .Call(`_xmaxent_create_linear_feature`, values, name, min_val, max_val)
+    .Call(`_xmaxentcpp_create_linear_feature`, values, name, min_val, max_val)
 }
 
 #' Create a QuadraticFeature object
@@ -439,7 +439,7 @@ create_linear_feature <- function(values, name, min_val, max_val) {
 #' @return External pointer to QuadraticFeature object
 #' @export
 create_quadratic_feature <- function(values, name, min_val, max_val) {
-    .Call(`_xmaxent_create_quadratic_feature`, values, name, min_val, max_val)
+    .Call(`_xmaxentcpp_create_quadratic_feature`, values, name, min_val, max_val)
 }
 
 #' Create a ProductFeature object
@@ -457,7 +457,7 @@ create_quadratic_feature <- function(values, name, min_val, max_val) {
 #' @return External pointer to ProductFeature object
 #' @export
 create_product_feature <- function(values1, values2, name, min1, max1, min2, max2) {
-    .Call(`_xmaxent_create_product_feature`, values1, values2, name, min1, max1, min2, max2)
+    .Call(`_xmaxentcpp_create_product_feature`, values1, values2, name, min1, max1, min2, max2)
 }
 
 #' Create a ThresholdFeature object
@@ -470,7 +470,7 @@ create_product_feature <- function(values1, values2, name, min1, max1, min2, max
 #' @return External pointer to ThresholdFeature object
 #' @export
 create_threshold_feature <- function(values, name, threshold) {
-    .Call(`_xmaxent_create_threshold_feature`, values, name, threshold)
+    .Call(`_xmaxentcpp_create_threshold_feature`, values, name, threshold)
 }
 
 #' Create a HingeFeature object
@@ -487,7 +487,7 @@ create_threshold_feature <- function(values, name, threshold) {
 #' @return External pointer to HingeFeature object
 #' @export
 create_hinge_feature <- function(values, name, min_knot, max_knot, is_reverse = FALSE) {
-    .Call(`_xmaxent_create_hinge_feature`, values, name, min_knot, max_knot, is_reverse)
+    .Call(`_xmaxentcpp_create_hinge_feature`, values, name, min_knot, max_knot, is_reverse)
 }
 
 #' Evaluate a feature at a given index
@@ -497,7 +497,7 @@ create_hinge_feature <- function(values, name, min_knot, max_knot, is_reverse = 
 #' @return Feature value at that index (double)
 #' @export
 feature_eval <- function(feature_ptr, index) {
-    .Call(`_xmaxent_feature_eval`, feature_ptr, index)
+    .Call(`_xmaxentcpp_feature_eval`, feature_ptr, index)
 }
 
 #' Get feature metadata
@@ -508,7 +508,7 @@ feature_eval <- function(feature_ptr, index) {
 #' @return Named list with feature properties
 #' @export
 feature_get_info <- function(feature_ptr) {
-    .Call(`_xmaxent_feature_get_info`, feature_ptr)
+    .Call(`_xmaxentcpp_feature_get_info`, feature_ptr)
 }
 
 #' Generate features from a list of environmental variable vectors
@@ -546,7 +546,7 @@ feature_get_info <- function(feature_ptr) {
 #' @return List of external pointers to Feature objects
 #' @export
 generate_features <- function(data_list, feature_types = as.character( c("linear", "quadratic",                                                    "product", "threshold", "hinge")), n_thresholds = 10L, n_hinges = 10L, categorical_indices = as.integer( c()), n_isplines = 5L, smooth_width = 1.0, monotone = as.integer( c()), n_spline_knots = 5L) {
-    .Call(`_xmaxent_generate_features`, data_list, feature_types, n_thresholds, n_hinges, categorical_indices, n_isplines, smooth_width, monotone, n_spline_knots)
+    .Call(`_xmaxentcpp_generate_features`, data_list, feature_types, n_thresholds, n_hinges, categorical_indices, n_isplines, smooth_width, monotone, n_spline_knots)
 }
 
 #' Create a BinaryFeature object (categorical indicator)
@@ -560,7 +560,7 @@ generate_features <- function(data_list, feature_types = as.character( c("linear
 #' @return External pointer to BinaryFeature object
 #' @export
 create_binary_feature <- function(values, name, target) {
-    .Call(`_xmaxent_create_binary_feature`, values, name, target)
+    .Call(`_xmaxentcpp_create_binary_feature`, values, name, target)
 }
 
 #' Read an ESRI ASCII grid (.asc) file
@@ -571,7 +571,7 @@ create_binary_feature <- function(values, name, target) {
 #' @return External pointer to a GridFloat object.
 #' @export
 grid_read_asc <- function(filename) {
-    .Call(`_xmaxent_grid_read_asc`, filename)
+    .Call(`_xmaxentcpp_grid_read_asc`, filename)
 }
 
 #' Write a float Grid to an ESRI ASCII (.asc) file
@@ -582,7 +582,7 @@ grid_read_asc <- function(filename) {
 #' @return Called for side effects; returns invisibly.
 #' @export
 grid_write_asc <- function(grid_ptr, filename, scientific = TRUE) {
-    invisible(.Call(`_xmaxent_grid_write_asc`, grid_ptr, filename, scientific))
+    invisible(.Call(`_xmaxentcpp_grid_write_asc`, grid_ptr, filename, scientific))
 }
 
 #' Read a grid from file (auto-detect format)
@@ -593,7 +593,7 @@ grid_write_asc <- function(grid_ptr, filename, scientific = TRUE) {
 #' @return External pointer to a GridFloat object.
 #' @export
 grid_read_file <- function(filename) {
-    .Call(`_xmaxent_grid_read_file`, filename)
+    .Call(`_xmaxentcpp_grid_read_file`, filename)
 }
 
 #' Get grid information for an ASC-loaded grid
@@ -605,7 +605,7 @@ grid_read_file <- function(filename) {
 #'   name, count_data.
 #' @export
 grid_float_info <- function(grid_ptr) {
-    .Call(`_xmaxent_grid_float_info`, grid_ptr)
+    .Call(`_xmaxentcpp_grid_float_info`, grid_ptr)
 }
 
 #' Extract the data from a GridFloat as an R matrix
@@ -614,7 +614,7 @@ grid_float_info <- function(grid_ptr) {
 #' @return Numeric matrix (nrows × ncols). NODATA cells are set to NA.
 #' @export
 grid_float_to_matrix <- function(grid_ptr) {
-    .Call(`_xmaxent_grid_float_to_matrix`, grid_ptr)
+    .Call(`_xmaxentcpp_grid_float_to_matrix`, grid_ptr)
 }
 
 #' Create a GridFloat from an R matrix
@@ -628,7 +628,7 @@ grid_float_to_matrix <- function(grid_ptr) {
 #' @return External pointer to a GridFloat object.
 #' @export
 grid_float_from_matrix <- function(mat, xll, yll, cellsize, nodata = -9999.0, name = "") {
-    .Call(`_xmaxent_grid_float_from_matrix`, mat, xll, yll, cellsize, nodata, name)
+    .Call(`_xmaxentcpp_grid_float_from_matrix`, mat, xll, yll, cellsize, nodata, name)
 }
 
 #' Open a CSV file for reading
@@ -638,7 +638,7 @@ grid_float_from_matrix <- function(mat, xll, yll, cellsize, nodata = -9999.0, na
 #' @return External pointer to a CsvReader object.
 #' @export
 csv_open <- function(filename, has_header = TRUE) {
-    .Call(`_xmaxent_csv_open`, filename, has_header)
+    .Call(`_xmaxentcpp_csv_open`, filename, has_header)
 }
 
 #' Get CSV column headers
@@ -647,7 +647,7 @@ csv_open <- function(filename, has_header = TRUE) {
 #' @return Character vector of header names.
 #' @export
 csv_headers <- function(reader_ptr) {
-    .Call(`_xmaxent_csv_headers`, reader_ptr)
+    .Call(`_xmaxentcpp_csv_headers`, reader_ptr)
 }
 
 #' Read the next CSV record
@@ -656,7 +656,7 @@ csv_headers <- function(reader_ptr) {
 #' @return Character vector of field values, or NULL on EOF.
 #' @export
 csv_next_record <- function(reader_ptr) {
-    .Call(`_xmaxent_csv_next_record`, reader_ptr)
+    .Call(`_xmaxentcpp_csv_next_record`, reader_ptr)
 }
 
 #' Read an entire named column as doubles
@@ -668,7 +668,7 @@ csv_next_record <- function(reader_ptr) {
 #' @return Numeric vector.
 #' @export
 csv_read_double_column <- function(reader_ptr, field) {
-    .Call(`_xmaxent_csv_read_double_column`, reader_ptr, field)
+    .Call(`_xmaxentcpp_csv_read_double_column`, reader_ptr, field)
 }
 
 #' Close a CsvReader
@@ -677,7 +677,7 @@ csv_read_double_column <- function(reader_ptr, field) {
 #' @return Called for side effects; returns invisibly.
 #' @export
 csv_close <- function(reader_ptr) {
-    invisible(.Call(`_xmaxent_csv_close`, reader_ptr))
+    invisible(.Call(`_xmaxentcpp_csv_close`, reader_ptr))
 }
 
 #' Open a CSV file for writing
@@ -688,7 +688,7 @@ csv_close <- function(reader_ptr) {
 #' @return External pointer to a CsvWriter object.
 #' @export
 csv_writer_open <- function(filename, append = FALSE, precision = 4L) {
-    .Call(`_xmaxent_csv_writer_open`, filename, append, precision)
+    .Call(`_xmaxentcpp_csv_writer_open`, filename, append, precision)
 }
 
 #' Write a value into the current row of a CSV
@@ -699,7 +699,7 @@ csv_writer_open <- function(filename, append = FALSE, precision = 4L) {
 #' @return Called for side effects; returns invisibly.
 #' @export
 csv_writer_print <- function(writer_ptr, column, value) {
-    invisible(.Call(`_xmaxent_csv_writer_print`, writer_ptr, column, value))
+    invisible(.Call(`_xmaxentcpp_csv_writer_print`, writer_ptr, column, value))
 }
 
 #' Write a numeric value into the current row of a CSV
@@ -710,7 +710,7 @@ csv_writer_print <- function(writer_ptr, column, value) {
 #' @return Called for side effects; returns invisibly.
 #' @export
 csv_writer_print_double <- function(writer_ptr, column, value) {
-    invisible(.Call(`_xmaxent_csv_writer_print_double`, writer_ptr, column, value))
+    invisible(.Call(`_xmaxentcpp_csv_writer_print_double`, writer_ptr, column, value))
 }
 
 #' Flush the current CSV row to disk
@@ -719,7 +719,7 @@ csv_writer_print_double <- function(writer_ptr, column, value) {
 #' @return Called for side effects; returns invisibly.
 #' @export
 csv_writer_println <- function(writer_ptr) {
-    invisible(.Call(`_xmaxent_csv_writer_println`, writer_ptr))
+    invisible(.Call(`_xmaxentcpp_csv_writer_println`, writer_ptr))
 }
 
 #' Close a CsvWriter
@@ -728,7 +728,7 @@ csv_writer_println <- function(writer_ptr) {
 #' @return Called for side effects; returns invisibly.
 #' @export
 csv_writer_close <- function(writer_ptr) {
-    invisible(.Call(`_xmaxent_csv_writer_close`, writer_ptr))
+    invisible(.Call(`_xmaxentcpp_csv_writer_close`, writer_ptr))
 }
 
 #' Create a Layer metadata object
@@ -739,7 +739,7 @@ csv_writer_close <- function(writer_ptr) {
 #' @return External pointer to a Layer object.
 #' @export
 create_layer <- function(name, type_str) {
-    .Call(`_xmaxent_create_layer`, name, type_str)
+    .Call(`_xmaxentcpp_create_layer`, name, type_str)
 }
 
 #' Get layer metadata
@@ -748,7 +748,7 @@ create_layer <- function(name, type_str) {
 #' @return Named list with name and type (string).
 #' @export
 get_layer_info <- function(layer_ptr) {
-    .Call(`_xmaxent_get_layer_info`, layer_ptr)
+    .Call(`_xmaxentcpp_get_layer_info`, layer_ptr)
 }
 
 #' Extract a layer name from a file path
@@ -759,7 +759,7 @@ get_layer_info <- function(layer_ptr) {
 #' @return Character: layer name.
 #' @export
 layer_name_from_path <- function(path) {
-    .Call(`_xmaxent_layer_name_from_path`, path)
+    .Call(`_xmaxentcpp_layer_name_from_path`, path)
 }
 
 #' Create a GridDimension object
@@ -774,7 +774,7 @@ layer_name_from_path <- function(path) {
 #' @return External pointer to GridDimension object
 #' @export
 create_grid_dimension <- function(nrows, ncols, xll, yll, cellsize) {
-    .Call(`_xmaxent_create_grid_dimension`, nrows, ncols, xll, yll, cellsize)
+    .Call(`_xmaxentcpp_create_grid_dimension`, nrows, ncols, xll, yll, cellsize)
 }
 
 #' Get grid dimension properties
@@ -783,7 +783,7 @@ create_grid_dimension <- function(nrows, ncols, xll, yll, cellsize) {
 #' @return List with dimension properties
 #' @export
 get_grid_dimension_info <- function(dim_ptr) {
-    .Call(`_xmaxent_get_grid_dimension_info`, dim_ptr)
+    .Call(`_xmaxentcpp_get_grid_dimension_info`, dim_ptr)
 }
 
 #' Convert geographic coordinates to row/col
@@ -794,7 +794,7 @@ get_grid_dimension_info <- function(dim_ptr) {
 #' @return Integer vector with row and column indices
 #' @export
 coords_to_rowcol <- function(dim_ptr, lon, lat) {
-    .Call(`_xmaxent_coords_to_rowcol`, dim_ptr, lon, lat)
+    .Call(`_xmaxentcpp_coords_to_rowcol`, dim_ptr, lon, lat)
 }
 
 #' Create a Sample object
@@ -810,7 +810,7 @@ coords_to_rowcol <- function(dim_ptr, lon, lat) {
 #' @return External pointer to Sample object
 #' @export
 create_sample <- function(point, row, col, lat, lon, name) {
-    .Call(`_xmaxent_create_sample`, point, row, col, lat, lon, name)
+    .Call(`_xmaxentcpp_create_sample`, point, row, col, lat, lon, name)
 }
 
 #' Get sample properties
@@ -819,7 +819,7 @@ create_sample <- function(point, row, col, lat, lon, name) {
 #' @return List with sample properties
 #' @export
 get_sample_info <- function(sample_ptr) {
-    .Call(`_xmaxent_get_sample_info`, sample_ptr)
+    .Call(`_xmaxentcpp_get_sample_info`, sample_ptr)
 }
 
 #' Set feature value on a sample
@@ -830,7 +830,7 @@ get_sample_info <- function(sample_ptr) {
 #' @return Called for side effects; returns invisibly.
 #' @export
 sample_set_feature <- function(sample_ptr, feature_name, value) {
-    invisible(.Call(`_xmaxent_sample_set_feature`, sample_ptr, feature_name, value))
+    invisible(.Call(`_xmaxentcpp_sample_set_feature`, sample_ptr, feature_name, value))
 }
 
 #' Get feature value from a sample
@@ -841,7 +841,7 @@ sample_set_feature <- function(sample_ptr, feature_name, value) {
 #' @return Feature value
 #' @export
 sample_get_feature <- function(sample_ptr, feature_name, default_val = 0.0) {
-    .Call(`_xmaxent_sample_get_feature`, sample_ptr, feature_name, default_val)
+    .Call(`_xmaxentcpp_sample_get_feature`, sample_ptr, feature_name, default_val)
 }
 
 #' Create a float Grid object
@@ -854,7 +854,7 @@ sample_get_feature <- function(sample_ptr, feature_name, default_val = 0.0) {
 #' @return External pointer to Grid\code{<float>} object
 #' @export
 create_grid_float <- function(dim_ptr, name, nodata_value = -9999.0) {
-    .Call(`_xmaxent_create_grid_float`, dim_ptr, name, nodata_value)
+    .Call(`_xmaxentcpp_create_grid_float`, dim_ptr, name, nodata_value)
 }
 
 #' Get grid value
@@ -865,7 +865,7 @@ create_grid_float <- function(dim_ptr, name, nodata_value = -9999.0) {
 #' @return Grid value
 #' @export
 grid_get_value <- function(grid_ptr, row, col) {
-    .Call(`_xmaxent_grid_get_value`, grid_ptr, row, col)
+    .Call(`_xmaxentcpp_grid_get_value`, grid_ptr, row, col)
 }
 
 #' Set grid value
@@ -877,7 +877,7 @@ grid_get_value <- function(grid_ptr, row, col) {
 #' @return Called for side effects; returns invisibly.
 #' @export
 grid_set_value <- function(grid_ptr, row, col, value) {
-    invisible(.Call(`_xmaxent_grid_set_value`, grid_ptr, row, col, value))
+    invisible(.Call(`_xmaxentcpp_grid_set_value`, grid_ptr, row, col, value))
 }
 
 #' Check if grid cell has data
@@ -888,7 +888,7 @@ grid_set_value <- function(grid_ptr, row, col, value) {
 #' @return TRUE if cell has valid data
 #' @export
 grid_has_data <- function(grid_ptr, row, col) {
-    .Call(`_xmaxent_grid_has_data`, grid_ptr, row, col)
+    .Call(`_xmaxentcpp_grid_has_data`, grid_ptr, row, col)
 }
 
 #' Get grid as matrix
@@ -897,7 +897,7 @@ grid_has_data <- function(grid_ptr, row, col) {
 #' @return Numeric matrix of grid values
 #' @export
 grid_to_matrix <- function(grid_ptr) {
-    .Call(`_xmaxent_grid_to_matrix`, grid_ptr)
+    .Call(`_xmaxentcpp_grid_to_matrix`, grid_ptr)
 }
 
 #' Extract multiple values from a Grid at given row/col indices (batch)
@@ -908,7 +908,7 @@ grid_to_matrix <- function(grid_ptr) {
 #' @return Numeric vector of extracted values (NA for NODATA cells).
 #' @export
 grid_get_values_batch <- function(grid_ptr, rows, cols) {
-    .Call(`_xmaxent_grid_get_values_batch`, grid_ptr, rows, cols)
+    .Call(`_xmaxentcpp_grid_get_values_batch`, grid_ptr, rows, cols)
 }
 
 #' Set grid from matrix
@@ -918,7 +918,7 @@ grid_get_values_batch <- function(grid_ptr, rows, cols) {
 #' @return Called for side effects; returns invisibly.
 #' @export
 grid_from_matrix <- function(grid_ptr, mat) {
-    invisible(.Call(`_xmaxent_grid_from_matrix`, grid_ptr, mat))
+    invisible(.Call(`_xmaxentcpp_grid_from_matrix`, grid_ptr, mat))
 }
 
 #' Compute Permutation Importance
@@ -937,7 +937,7 @@ grid_from_matrix <- function(grid_ptr, mat) {
 #' @return A data.frame with columns: name, permutation_importance.
 #' @export
 compute_permutation_importance <- function(fs_ptr, grid_ptrs, feature_names, presence_rows, presence_cols, absence_rows, absence_cols, seed = 42L) {
-    .Call(`_xmaxent_compute_permutation_importance`, fs_ptr, grid_ptrs, feature_names, presence_rows, presence_cols, absence_rows, absence_cols, seed)
+    .Call(`_xmaxentcpp_compute_permutation_importance`, fs_ptr, grid_ptrs, feature_names, presence_rows, presence_cols, absence_rows, absence_cols, seed)
 }
 
 #' Compute Percent Contribution
@@ -950,7 +950,7 @@ compute_permutation_importance <- function(fs_ptr, grid_ptrs, feature_names, pre
 #' @return A data.frame with columns: name, contribution.
 #' @export
 compute_percent_contribution <- function(fs_ptr, feature_names) {
-    .Call(`_xmaxent_compute_percent_contribution`, fs_ptr, feature_names)
+    .Call(`_xmaxentcpp_compute_percent_contribution`, fs_ptr, feature_names)
 }
 
 #' Compute Java-compatible Marginal Response Curve
@@ -968,7 +968,7 @@ compute_percent_contribution <- function(fs_ptr, feature_names) {
 #' @return A data.frame with columns: value, prediction.
 #' @export
 compute_response_curve <- function(fs_ptr, grid_ptrs, feature_names, var_index, n_steps = 100L) {
-    .Call(`_xmaxent_compute_response_curve`, fs_ptr, grid_ptrs, feature_names, var_index, n_steps)
+    .Call(`_xmaxentcpp_compute_response_curve`, fs_ptr, grid_ptrs, feature_names, var_index, n_steps)
 }
 
 #' Compute Java-compatible Response Curve with Fixed Values
@@ -986,7 +986,7 @@ compute_response_curve <- function(fs_ptr, grid_ptrs, feature_names, var_index, 
 #' @return A data.frame with columns: value, prediction.
 #' @export
 compute_response_curve_fixed <- function(fs_ptr, fixed_values, feature_names, var_index, var_min, var_max, n_steps = 100L) {
-    .Call(`_xmaxent_compute_response_curve_fixed`, fs_ptr, fixed_values, feature_names, var_index, var_min, var_max, n_steps)
+    .Call(`_xmaxentcpp_compute_response_curve_fixed`, fs_ptr, fixed_values, feature_names, var_index, var_min, var_max, n_steps)
 }
 
 #' Clamp Environmental Grids
@@ -1004,7 +1004,7 @@ compute_response_curve_fixed <- function(fs_ptr, fixed_values, feature_names, va
 #'   }
 #' @export
 clamp_grids <- function(grid_ptrs, var_mins, var_maxs) {
-    .Call(`_xmaxent_clamp_grids`, grid_ptrs, var_mins, var_maxs)
+    .Call(`_xmaxentcpp_clamp_grids`, grid_ptrs, var_mins, var_maxs)
 }
 
 #' Compute Variable Ranges from Grids
@@ -1015,7 +1015,7 @@ clamp_grids <- function(grid_ptrs, var_mins, var_maxs) {
 #' @return A data.frame with columns: min, max.
 #' @export
 compute_variable_ranges <- function(grid_ptrs) {
-    .Call(`_xmaxent_compute_variable_ranges`, grid_ptrs)
+    .Call(`_xmaxentcpp_compute_variable_ranges`, grid_ptrs)
 }
 
 #' Compute MESS (Multivariate Environmental Similarity Surface)
@@ -1034,7 +1034,7 @@ compute_variable_ranges <- function(grid_ptrs) {
 #'   }
 #' @export
 compute_mess <- function(grid_ptrs, reference_values, feature_names) {
-    .Call(`_xmaxent_compute_mess`, grid_ptrs, reference_values, feature_names)
+    .Call(`_xmaxentcpp_compute_mess`, grid_ptrs, reference_values, feature_names)
 }
 
 #' Compute MESS from Min/Max Ranges
@@ -1047,7 +1047,7 @@ compute_mess <- function(grid_ptrs, reference_values, feature_names) {
 #' @return A named list with mess_grid and mod_grid (external pointers).
 #' @export
 compute_mess_range <- function(grid_ptrs, var_mins, var_maxs) {
-    .Call(`_xmaxent_compute_mess_range`, grid_ptrs, var_mins, var_maxs)
+    .Call(`_xmaxentcpp_compute_mess_range`, grid_ptrs, var_mins, var_maxs)
 }
 
 #' Compute Marginal Response Curve
@@ -1063,7 +1063,7 @@ compute_mess_range <- function(grid_ptrs, var_mins, var_maxs) {
 #' @return A data.frame with columns: value, prediction.
 #' @export
 compute_response_curve_deprecated <- function(fs_ptr, grid_ptrs, feature_names, var_index, n_steps = 100L) {
-    .Call(`_xmaxent_compute_response_curve_deprecated`, fs_ptr, grid_ptrs, feature_names, var_index, n_steps)
+    .Call(`_xmaxentcpp_compute_response_curve_deprecated`, fs_ptr, grid_ptrs, feature_names, var_index, n_steps)
 }
 
 #' Compute Marginal Response Curve with Fixed Values
@@ -1080,7 +1080,7 @@ compute_response_curve_deprecated <- function(fs_ptr, grid_ptrs, feature_names, 
 #' @return A data.frame with columns: value, prediction.
 #' @export
 compute_response_curve_fixed_deprecated <- function(fs_ptr, fixed_values, feature_names, var_index, var_min, var_max, n_steps = 100L) {
-    .Call(`_xmaxent_compute_response_curve_fixed_deprecated`, fs_ptr, fixed_values, feature_names, var_index, var_min, var_max, n_steps)
+    .Call(`_xmaxentcpp_compute_response_curve_fixed_deprecated`, fs_ptr, fixed_values, feature_names, var_index, var_min, var_max, n_steps)
 }
 
 #' Compute AUC (Area Under the ROC Curve)
@@ -1093,7 +1093,7 @@ compute_response_curve_fixed_deprecated <- function(fs_ptr, fixed_values, featur
 #' @return A named list with elements: auc, max_kappa, max_kappa_thresh.
 #' @export
 eval_auc <- function(presence, absence) {
-    .Call(`_xmaxent_eval_auc`, presence, absence)
+    .Call(`_xmaxentcpp_eval_auc`, presence, absence)
 }
 
 #' Compute Pearson Correlation
@@ -1105,7 +1105,7 @@ eval_auc <- function(presence, absence) {
 #' @return Correlation coefficient in \eqn{[-1, 1]}.
 #' @export
 eval_correlation <- function(x, y) {
-    .Call(`_xmaxent_eval_correlation`, x, y)
+    .Call(`_xmaxentcpp_eval_correlation`, x, y)
 }
 
 #' Compute Log-Loss
@@ -1118,7 +1118,7 @@ eval_correlation <- function(x, y) {
 #' @return Average log-loss value.
 #' @export
 eval_logloss <- function(presence, absence) {
-    .Call(`_xmaxent_eval_logloss`, presence, absence)
+    .Call(`_xmaxentcpp_eval_logloss`, presence, absence)
 }
 
 #' Compute Mean Squared Error
@@ -1130,7 +1130,7 @@ eval_logloss <- function(presence, absence) {
 #' @return Mean squared error.
 #' @export
 eval_square_error <- function(presence, absence) {
-    .Call(`_xmaxent_eval_square_error`, presence, absence)
+    .Call(`_xmaxentcpp_eval_square_error`, presence, absence)
 }
 
 #' Compute Misclassification Rate
@@ -1142,7 +1142,7 @@ eval_square_error <- function(presence, absence) {
 #' @return Misclassification rate in \eqn{[0, 1]}.
 #' @export
 eval_misclassification <- function(presence, absence) {
-    .Call(`_xmaxent_eval_misclassification`, presence, absence)
+    .Call(`_xmaxentcpp_eval_misclassification`, presence, absence)
 }
 
 #' Full Model Evaluation
@@ -1156,7 +1156,7 @@ eval_misclassification <- function(presence, absence) {
 #'   correlation, square_error, logloss, misclassification, prevalence.
 #' @export
 eval_model <- function(presence, absence) {
-    .Call(`_xmaxent_eval_model`, presence, absence)
+    .Call(`_xmaxentcpp_eval_model`, presence, absence)
 }
 
 #' Project Model onto Grids (Java-compatible raw output)
@@ -1173,7 +1173,7 @@ eval_model <- function(presence, absence) {
 #' @return External pointer to a Grid\code{<float>} with Java raw scores.
 #' @export
 project_raw <- function(fs_ptr, grid_ptrs, feature_names) {
-    .Call(`_xmaxent_project_raw`, fs_ptr, grid_ptrs, feature_names)
+    .Call(`_xmaxentcpp_project_raw`, fs_ptr, grid_ptrs, feature_names)
 }
 
 #' Project Model onto Grids (Java-compatible cloglog output)
@@ -1190,7 +1190,7 @@ project_raw <- function(fs_ptr, grid_ptrs, feature_names) {
 #' @return External pointer to a Grid\code{<float>} with Java cloglog scores in \eqn{[0, 1]}.
 #' @export
 project_cloglog <- function(fs_ptr, grid_ptrs, feature_names) {
-    .Call(`_xmaxent_project_cloglog`, fs_ptr, grid_ptrs, feature_names)
+    .Call(`_xmaxentcpp_project_cloglog`, fs_ptr, grid_ptrs, feature_names)
 }
 
 #' Project Model onto Grids (Java-compatible logistic output)
@@ -1207,7 +1207,7 @@ project_cloglog <- function(fs_ptr, grid_ptrs, feature_names) {
 #' @return External pointer to a Grid\code{<float>} with Java logistic scores in \eqn{[0, 1]}.
 #' @export
 project_logistic <- function(fs_ptr, grid_ptrs, feature_names) {
-    .Call(`_xmaxent_project_logistic`, fs_ptr, grid_ptrs, feature_names)
+    .Call(`_xmaxentcpp_project_logistic`, fs_ptr, grid_ptrs, feature_names)
 }
 
 #' Extract Java-compatible Raw Predictions at Sample Locations
@@ -1223,7 +1223,7 @@ project_logistic <- function(fs_ptr, grid_ptrs, feature_names) {
 #' @return Numeric vector of Java raw scores. NaN for NODATA cells.
 #' @export
 extract_predictions_raw <- function(fs_ptr, grid_ptrs, feature_names, rows, cols) {
-    .Call(`_xmaxent_extract_predictions_raw`, fs_ptr, grid_ptrs, feature_names, rows, cols)
+    .Call(`_xmaxentcpp_extract_predictions_raw`, fs_ptr, grid_ptrs, feature_names, rows, cols)
 }
 
 #' Project Model onto Grids (raw output)
@@ -1238,7 +1238,7 @@ extract_predictions_raw <- function(fs_ptr, grid_ptrs, feature_names, rows, cols
 #' @return External pointer to a Grid\code{<float>} with raw prediction scores.
 #' @export
 project_raw_deprecated <- function(fs_ptr, grid_ptrs, feature_names) {
-    .Call(`_xmaxent_project_raw_deprecated`, fs_ptr, grid_ptrs, feature_names)
+    .Call(`_xmaxentcpp_project_raw_deprecated`, fs_ptr, grid_ptrs, feature_names)
 }
 
 #' Project Model onto Grids (cloglog output)
@@ -1251,7 +1251,7 @@ project_raw_deprecated <- function(fs_ptr, grid_ptrs, feature_names) {
 #' @return External pointer to a Grid\code{<float>} with cloglog scores in \eqn{[0, 1]}.
 #' @export
 project_cloglog_deprecated <- function(fs_ptr, grid_ptrs, feature_names) {
-    .Call(`_xmaxent_project_cloglog_deprecated`, fs_ptr, grid_ptrs, feature_names)
+    .Call(`_xmaxentcpp_project_cloglog_deprecated`, fs_ptr, grid_ptrs, feature_names)
 }
 
 #' Project Model onto Grids (logistic output)
@@ -1264,7 +1264,7 @@ project_cloglog_deprecated <- function(fs_ptr, grid_ptrs, feature_names) {
 #' @return External pointer to a Grid\code{<float>} with logistic scores in \eqn{[0, 1]}.
 #' @export
 project_logistic_deprecated <- function(fs_ptr, grid_ptrs, feature_names) {
-    .Call(`_xmaxent_project_logistic_deprecated`, fs_ptr, grid_ptrs, feature_names)
+    .Call(`_xmaxentcpp_project_logistic_deprecated`, fs_ptr, grid_ptrs, feature_names)
 }
 
 #' Extract Predictions at Sample Locations
@@ -1279,6 +1279,6 @@ project_logistic_deprecated <- function(fs_ptr, grid_ptrs, feature_names) {
 #' @return Numeric vector of raw prediction scores. NaN for NODATA cells.
 #' @export
 extract_predictions_deprecated <- function(fs_ptr, grid_ptrs, feature_names, rows, cols) {
-    .Call(`_xmaxent_extract_predictions_deprecated`, fs_ptr, grid_ptrs, feature_names, rows, cols)
+    .Call(`_xmaxentcpp_extract_predictions_deprecated`, fs_ptr, grid_ptrs, feature_names, rows, cols)
 }
 

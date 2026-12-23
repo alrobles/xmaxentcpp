@@ -1,5 +1,5 @@
 test_that("maxent_read_occurrences works with data.frame", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     dim <- maxent_dimension(100, 100, -120, 35, 0.1)
 
@@ -28,7 +28,7 @@ test_that("maxent_read_occurrences works with data.frame", {
 })
 
 test_that("maxent_read_occurrences works with CSV file", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     dim <- maxent_dimension(100, 100, -120, 35, 0.1)
 
@@ -47,7 +47,7 @@ test_that("maxent_read_occurrences works with CSV file", {
 })
 
 test_that("maxent_read_occurrences handles custom name column", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     dim <- maxent_dimension(100, 100, -120, 35, 0.1)
 
@@ -67,7 +67,7 @@ test_that("maxent_read_occurrences handles custom name column", {
 })
 
 test_that("maxent_read_occurrences drops NA coordinates", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     dim <- maxent_dimension(100, 100, -120, 35, 0.1)
 
@@ -84,7 +84,7 @@ test_that("maxent_read_occurrences drops NA coordinates", {
 })
 
 test_that("maxent_read_occurrences errors on missing columns", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     dim <- maxent_dimension(100, 100, -120, 35, 0.1)
 
@@ -95,7 +95,7 @@ test_that("maxent_read_occurrences errors on missing columns", {
 })
 
 test_that("maxent_background_indices returns valid indices", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     # Create a grid with some valid and some NA cells
     mat <- matrix(runif(100), nrow = 10, ncol = 10)
@@ -124,7 +124,7 @@ test_that("maxent_background_indices returns valid indices", {
 })
 
 test_that("maxent_background_indices respects seed", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     mat <- matrix(runif(100), nrow = 10, ncol = 10)
     g <- maxent_grid_from_matrix(mat, xll = 0, yll = 0, cellsize = 1)
@@ -136,7 +136,7 @@ test_that("maxent_background_indices respects seed", {
 })
 
 test_that("maxent_background_indices caps n at valid cell count", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     mat <- matrix(c(1, 2, NA, 4), nrow = 2, ncol = 2)
     g <- maxent_grid_from_matrix(mat, xll = 0, yll = 0, cellsize = 1)

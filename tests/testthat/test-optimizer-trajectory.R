@@ -63,7 +63,7 @@
 # ===========================================================================
 
 test_that("Group E: C++ trajectory row count matches Java golden (asym fixture)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     traj   <- .run_cpp_asym_trajectory()
     golden <- asym_java_golden()
@@ -73,7 +73,7 @@ test_that("Group E: C++ trajectory row count matches Java golden (asym fixture)"
 })
 
 test_that("Group E: C++ trajectory iteration labels match Java golden (asym fixture)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     traj   <- .run_cpp_asym_trajectory()
     golden <- asym_java_golden()
@@ -83,7 +83,7 @@ test_that("Group E: C++ trajectory iteration labels match Java golden (asym fixt
 })
 
 test_that("Group E: C++ loss trajectory matches Java golden to 1e-6 (asym fixture)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     traj   <- .run_cpp_asym_trajectory()
     golden <- asym_java_golden()
@@ -95,7 +95,7 @@ test_that("Group E: C++ loss trajectory matches Java golden to 1e-6 (asym fixtur
 })
 
 test_that("Group E: C++ entropy trajectory matches Java golden to 1e-6 (asym fixture)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     traj   <- .run_cpp_asym_trajectory()
     golden <- asym_java_golden()
@@ -107,7 +107,7 @@ test_that("Group E: C++ entropy trajectory matches Java golden to 1e-6 (asym fix
 })
 
 test_that("Group E: C++ lambda_0 trajectory matches Java golden to 1e-6 (asym fixture)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     traj   <- .run_cpp_asym_trajectory()
     golden <- asym_java_golden()
@@ -119,7 +119,7 @@ test_that("Group E: C++ lambda_0 trajectory matches Java golden to 1e-6 (asym fi
 })
 
 test_that("Group E: C++ lambda_1 trajectory matches Java golden to 1e-6 (asym fixture)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     traj   <- .run_cpp_asym_trajectory()
     golden <- asym_java_golden()
@@ -131,7 +131,7 @@ test_that("Group E: C++ lambda_1 trajectory matches Java golden to 1e-6 (asym fi
 })
 
 test_that("Group E: worst ||delta_lambda||_inf < 1e-6 across all checkpoints (asym fixture)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     traj   <- .run_cpp_asym_trajectory()
     golden <- asym_java_golden()
@@ -150,7 +150,7 @@ test_that("Group E: worst ||delta_lambda||_inf < 1e-6 across all checkpoints (as
 # ===========================================================================
 
 test_that("Group F: simple Java trajectory has correct number of checkpoints (2-var)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_java()
 
     checkpoints <- c(1L, 2L, 3L, 5L, 10L, 20L, 50L, 100L, 200L, 500L)
@@ -166,7 +166,7 @@ test_that("Group F: simple Java trajectory has correct number of checkpoints (2-
 })
 
 test_that("Group F: simple Java trajectory loss is non-increasing at checkpoints (2-var)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_java()
 
     traj <- build_java_trajectory_2var()
@@ -178,7 +178,7 @@ test_that("Group F: simple Java trajectory loss is non-increasing at checkpoints
 })
 
 test_that("Group F: simple Java trajectory entropy is non-negative at all checkpoints (2-var)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_java()
 
     traj <- build_java_trajectory_2var()
@@ -188,7 +188,7 @@ test_that("Group F: simple Java trajectory entropy is non-negative at all checkp
 })
 
 test_that("Group F: simple Java trajectory lambdas are finite at all checkpoints (2-var)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_java()
 
     traj <- build_java_trajectory_2var()
@@ -200,7 +200,7 @@ test_that("Group F: simple Java trajectory lambdas are finite at all checkpoints
 })
 
 test_that("Group F: simple Java trajectory matches expected checkpoint values (2-var)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_java()
 
     checkpoints <- c(1L, 10L, 100L, 500L)
@@ -274,7 +274,7 @@ test_that("Group F: simple Java trajectory matches expected checkpoint values (2
 # ===========================================================================
 
 test_that("Group G: C++ L+Q trajectory row count matches golden (asym fixture)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     traj   <- .run_cpp_asym_lq_trajectory()
     golden <- asym_java_golden_lq()
@@ -284,7 +284,7 @@ test_that("Group G: C++ L+Q trajectory row count matches golden (asym fixture)",
 })
 
 test_that("Group G: C++ L+Q iteration labels match golden (asym fixture)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     traj   <- .run_cpp_asym_lq_trajectory()
     golden <- asym_java_golden_lq()
@@ -294,7 +294,7 @@ test_that("Group G: C++ L+Q iteration labels match golden (asym fixture)", {
 })
 
 test_that("Group G: C++ L+Q loss trajectory matches golden to 1e-6 (asym fixture)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     traj   <- .run_cpp_asym_lq_trajectory()
     golden <- asym_java_golden_lq()
@@ -306,7 +306,7 @@ test_that("Group G: C++ L+Q loss trajectory matches golden to 1e-6 (asym fixture
 })
 
 test_that("Group G: C++ L+Q entropy trajectory matches golden to 1e-6 (asym fixture)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     traj   <- .run_cpp_asym_lq_trajectory()
     golden <- asym_java_golden_lq()
@@ -318,7 +318,7 @@ test_that("Group G: C++ L+Q entropy trajectory matches golden to 1e-6 (asym fixt
 })
 
 test_that("Group G: C++ L+Q lambda trajectories match golden to 1e-6 (asym fixture)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     traj   <- .run_cpp_asym_lq_trajectory()
     golden <- asym_java_golden_lq()
@@ -338,7 +338,7 @@ test_that("Group G: C++ L+Q lambda trajectories match golden to 1e-6 (asym fixtu
 # ===========================================================================
 
 test_that("Group H: C++ L+Q+P trajectory row count matches golden (asym fixture)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     traj   <- .run_cpp_asym_lqp_trajectory()
     golden <- asym_java_golden_lqp()
@@ -348,7 +348,7 @@ test_that("Group H: C++ L+Q+P trajectory row count matches golden (asym fixture)
 })
 
 test_that("Group H: C++ L+Q+P iteration labels match golden (asym fixture)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     traj   <- .run_cpp_asym_lqp_trajectory()
     golden <- asym_java_golden_lqp()
@@ -358,7 +358,7 @@ test_that("Group H: C++ L+Q+P iteration labels match golden (asym fixture)", {
 })
 
 test_that("Group H: C++ L+Q+P loss trajectory matches golden to 1e-6 (asym fixture)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     traj   <- .run_cpp_asym_lqp_trajectory()
     golden <- asym_java_golden_lqp()
@@ -370,7 +370,7 @@ test_that("Group H: C++ L+Q+P loss trajectory matches golden to 1e-6 (asym fixtu
 })
 
 test_that("Group H: C++ L+Q+P entropy trajectory matches golden to 1e-6 (asym fixture)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     traj   <- .run_cpp_asym_lqp_trajectory()
     golden <- asym_java_golden_lqp()
@@ -382,7 +382,7 @@ test_that("Group H: C++ L+Q+P entropy trajectory matches golden to 1e-6 (asym fi
 })
 
 test_that("Group H: C++ L+Q+P lambda trajectories match golden to 1e-6 (asym fixture)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     traj   <- .run_cpp_asym_lqp_trajectory()
     golden <- asym_java_golden_lqp()
@@ -404,7 +404,7 @@ test_that("Group H: C++ L+Q+P lambda trajectories match golden to 1e-6 (asym fix
 # ===========================================================================
 
 test_that("Group I: simplified Java L+Q trajectory has correct checkpoints", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_java()
 
     checkpoints <- c(1L, 2L, 3L, 5L, 10L, 20L, 50L, 100L, 200L, 500L)
@@ -417,7 +417,7 @@ test_that("Group I: simplified Java L+Q trajectory has correct checkpoints", {
 })
 
 test_that("Group I: simplified Java L+Q trajectory loss is non-increasing", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_java()
 
     traj <- build_java_trajectory_asym_lq()
@@ -428,7 +428,7 @@ test_that("Group I: simplified Java L+Q trajectory loss is non-increasing", {
 })
 
 test_that("Group I: simplified Java L+Q trajectory entropy is non-negative", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_java()
 
     traj <- build_java_trajectory_asym_lq()
@@ -438,7 +438,7 @@ test_that("Group I: simplified Java L+Q trajectory entropy is non-negative", {
 })
 
 test_that("Group I: simplified Java L+Q trajectory lambdas are finite", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_java()
 
     traj <- build_java_trajectory_asym_lq()
@@ -450,7 +450,7 @@ test_that("Group I: simplified Java L+Q trajectory lambdas are finite", {
 })
 
 test_that("Group I: simplified Java L+Q+P trajectory has correct checkpoints", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_java()
 
     checkpoints <- c(1L, 2L, 3L, 5L, 10L, 20L, 50L, 100L, 200L, 500L)
@@ -463,7 +463,7 @@ test_that("Group I: simplified Java L+Q+P trajectory has correct checkpoints", {
 })
 
 test_that("Group I: simplified Java L+Q+P trajectory loss is non-increasing", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_java()
 
     traj <- build_java_trajectory_asym_lqp()
@@ -474,7 +474,7 @@ test_that("Group I: simplified Java L+Q+P trajectory loss is non-increasing", {
 })
 
 test_that("Group I: simplified Java L+Q+P trajectory entropy is non-negative", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_java()
 
     traj <- build_java_trajectory_asym_lqp()
@@ -484,7 +484,7 @@ test_that("Group I: simplified Java L+Q+P trajectory entropy is non-negative", {
 })
 
 test_that("Group I: simplified Java L+Q+P trajectory lambdas are finite", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_java()
 
     traj <- build_java_trajectory_asym_lqp()

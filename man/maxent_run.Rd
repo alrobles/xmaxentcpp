@@ -134,17 +134,17 @@ curve PNGs, omission CSV, sample-predictions CSV, and
 }
 \examples{
 \dontrun{
-library(xmaxent)
+library(xmaxentcpp)
 library(terra)
 
 stack_path      <- system.file("extdata", "stack_1_12_crop.rds",
-                               package = "xmaxent")
+                               package = "xmaxentcpp")
 example_rasters <- terra::unwrap(readRDS(stack_path))
 grids <- list(
   bio1  = maxent_grid_from_terra(example_rasters[[1]]),
   bio12 = maxent_grid_from_terra(example_rasters[[2]])
 )
-data(example_occ_df)
+data(example_occ_df, package = "xmaxentcpp")
 
 result <- maxent_run(
   species    = "Abeillia_abeillei",

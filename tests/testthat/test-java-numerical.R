@@ -22,10 +22,10 @@
 # ===========================================================================
 
 test_that("Linear feature eval matches (x - min)/(max - min) for in-range values", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     # Use bio1 column from test_data.csv if available, otherwise a small vector
-    csv_path <- system.file("extdata", "test_data.csv", package = "xmaxent")
+    csv_path <- system.file("extdata", "test_data.csv", package = "xmaxentcpp")
     if (nzchar(csv_path) && file.exists(csv_path)) {
         vals <- read.csv(csv_path)$bio1
     } else {
@@ -43,7 +43,7 @@ test_that("Linear feature eval matches (x - min)/(max - min) for in-range values
 })
 
 test_that("Linear feature eval clamps: below min -> 0, above max -> 1 (projection)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     # Use projection (eval_from_env) to test clamping:
     # build a tiny 1-point grid with an out-of-range value and compare
@@ -85,7 +85,7 @@ test_that("Linear feature eval clamps: below min -> 0, above max -> 1 (projectio
 })
 
 test_that("Linear feature formula: min == max returns 0", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     vals <- c(5.0, 5.0, 5.0)
     f    <- maxent_linear_feature(vals, "constant", min_val = 5.0, max_val = 5.0)
@@ -100,7 +100,7 @@ test_that("Linear feature formula: min == max returns 0", {
 # ===========================================================================
 
 test_that("Entropy matches Java after training (1-variable model)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_java()
 
     cpp  <- build_cpp_model_1var()
@@ -112,7 +112,7 @@ test_that("Entropy matches Java after training (1-variable model)", {
 })
 
 test_that("density_normalizer matches Java after training (1-variable model)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_java()
 
     cpp  <- build_cpp_model_1var()
@@ -126,7 +126,7 @@ test_that("density_normalizer matches Java after training (1-variable model)", {
 })
 
 test_that("linear_predictor_normalizer matches Java after training (1-variable model)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_java()
 
     cpp  <- build_cpp_model_1var()
@@ -140,7 +140,7 @@ test_that("linear_predictor_normalizer matches Java after training (1-variable m
 })
 
 test_that("Lambda value matches Java for bio1 linear feature (1-variable model)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_java()
 
     cpp  <- build_cpp_model_1var()
@@ -152,7 +152,7 @@ test_that("Lambda value matches Java for bio1 linear feature (1-variable model)"
 })
 
 test_that("Loss matches Java after training (1-variable model)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_java()
 
     cpp  <- build_cpp_model_1var()
@@ -168,7 +168,7 @@ test_that("Loss matches Java after training (1-variable model)", {
 # ===========================================================================
 
 test_that("Raw score matches Java for all background training points (1-variable)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_java()
 
     cpp  <- build_cpp_model_1var()
@@ -184,7 +184,7 @@ test_that("Raw score matches Java for all background training points (1-variable
 })
 
 test_that("Raw scores are capped at 1.0 by both C++ and Java (1-variable)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_java()
 
     cpp  <- build_cpp_model_1var()
@@ -200,7 +200,7 @@ test_that("Raw scores are capped at 1.0 by both C++ and Java (1-variable)", {
 })
 
 test_that("Raw scores for presence points match Java (1-variable model)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_java()
 
     cpp  <- build_cpp_model_1var()
@@ -223,7 +223,7 @@ test_that("Raw scores for presence points match Java (1-variable model)", {
 # ===========================================================================
 
 test_that("Entropy matches Java after training (bio1 + bio12 linear model)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_java()
 
     cpp  <- build_cpp_model_2var()
@@ -235,7 +235,7 @@ test_that("Entropy matches Java after training (bio1 + bio12 linear model)", {
 })
 
 test_that("Lambdas match Java for bio1 and bio12 features", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_java()
 
     cpp  <- build_cpp_model_2var()
@@ -250,7 +250,7 @@ test_that("Lambdas match Java for bio1 and bio12 features", {
 })
 
 test_that("density_normalizer matches Java (bio1 + bio12 linear model)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_java()
 
     cpp  <- build_cpp_model_2var()
@@ -264,7 +264,7 @@ test_that("density_normalizer matches Java (bio1 + bio12 linear model)", {
 })
 
 test_that("linear_predictor_normalizer matches Java (bio1 + bio12 linear model)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_java()
 
     cpp  <- build_cpp_model_2var()
@@ -278,7 +278,7 @@ test_that("linear_predictor_normalizer matches Java (bio1 + bio12 linear model)"
 })
 
 test_that("Loss matches Java (bio1 + bio12 linear model)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_java()
 
     cpp  <- build_cpp_model_2var()
@@ -290,7 +290,7 @@ test_that("Loss matches Java (bio1 + bio12 linear model)", {
 })
 
 test_that("Raw scores at all training points match Java (bio1 + bio12 linear model)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_java()
 
     cpp  <- build_cpp_model_2var()

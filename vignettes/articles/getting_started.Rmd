@@ -20,7 +20,7 @@ We model the distribution of the Emerald-bellied Hummingbird
 
 ```r
 # Install the tagged public release
-remotes::install_github("alrobles/xmaxent", ref = "v0.1.0")
+remotes::install_github("alrobles/xmaxentcpp", ref = "v0.1.0")
 ```
 
 ## Load the Package and Data
@@ -30,12 +30,12 @@ Temperature, bio12: Annual Precipitation) and 73 GBIF occurrence records for
 *Abeillia abeillei*.
 
 ```{r load-data}
-library(xmaxent)
+library(xmaxentcpp)
 library(terra)
 
 # Load environmental layers
 stack_path      <- system.file("extdata", "stack_1_12_crop.rds",
-                               package = "xmaxent")
+                               package = "xmaxentcpp")
 example_rasters <- terra::unwrap(readRDS(stack_path))
 bio1  <- example_rasters[[1]]
 bio12 <- example_rasters[[2]]
@@ -45,7 +45,7 @@ g_bio1  <- maxent_grid_from_terra(bio1)
 g_bio12 <- maxent_grid_from_terra(bio12)
 
 # Load occurrence records
-data(example_occ_df)
+data(example_occ_df, package = "xmaxentcpp")
 head(example_occ_df)
 ```
 

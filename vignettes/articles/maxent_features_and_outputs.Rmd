@@ -144,17 +144,17 @@ In practice, you rarely construct features manually.
 environmental variable vectors:
 
 ```{r generate-features}
-library(xmaxent)
+library(xmaxentcpp)
 library(terra)
 
 stack_path      <- system.file("extdata", "stack_1_12_crop.rds",
-                               package = "xmaxent")
+                               package = "xmaxentcpp")
 example_rasters <- terra::unwrap(readRDS(stack_path))
 g_bio1  <- maxent_grid_from_terra(example_rasters[[1]])
 g_bio12 <- maxent_grid_from_terra(example_rasters[[2]])
 
 bg   <- maxent_background_indices(g_bio1, n = 10000, seed = 42)
-data(example_occ_df)
+data(example_occ_df, package = "xmaxentcpp")
 info <- maxent_grid_info(g_bio1)
 dim  <- maxent_dimension(info$nrows, info$ncols,
                          info$xll, info$yll, info$cellsize)

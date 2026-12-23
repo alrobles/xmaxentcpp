@@ -17,7 +17,7 @@ Both examples run with the installed `xmaxent` package and its dependencies.
 No downloads, API keys, or Java installation are needed.
 
 ```{r setup, message=FALSE}
-library(xmaxent)
+library(xmaxentcpp)
 library(terra)
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 4)
 ```
@@ -166,11 +166,11 @@ from complete raster cells, then map records into it. Keep repeated records
 as events, exactly as in the simulation.
 
 ```{r hummingbird}
-r <- unwrap(readRDS(system.file("extdata", "stack_1_12_crop.rds", package = "xmaxent")))
+r <- unwrap(readRDS(system.file("extdata", "stack_1_12_crop.rds", package = "xmaxentcpp")))
 v <- values(r)
 cells <- which(complete.cases(v))
 env <- as.data.frame(v[cells, , drop = FALSE])
-data(example_occ_df, package = "xmaxent")
+data(example_occ_df, package = "xmaxentcpp")
 records <- cellFromXY(r, example_occ_df[c("long", "lat")])
 idx <- as.integer(na.omit(match(records, cells))) - 1L
 bird <- fit_lq(env, idx)

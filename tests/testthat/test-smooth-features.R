@@ -6,7 +6,7 @@ mk_env <- function(n = 400L, seed = 1L) {
 }
 
 test_that("counts/names for smooth_hinge and ispline", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     env <- mk_env()
     f1 <- maxent_generate_features(env, types = c("linear", "smooth_hinge"),
                                    n_hinges = 4L)
@@ -25,7 +25,7 @@ test_that("counts/names for smooth_hinge and ispline", {
 })
 
 test_that("smooth_hinge fits run on all three optimizers", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     env <- mk_env()
     feats <- maxent_generate_features(env, types = c("linear", "smooth_hinge"),
                                       n_hinges = 4L)
@@ -41,7 +41,7 @@ test_that("smooth_hinge fits run on all three optimizers", {
 })
 
 test_that("monotone constraint produces monotone response", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     n <- 400L
     set.seed(3)
     x <- runif(n, 0, 10)
@@ -76,7 +76,7 @@ test_that("owlqn keeps sign constraints when the data opposes them", {
     # from iteration 2 on, constrained lambdas took the forbidden sign
     # (down to -38 under an "increasing" constraint).  A free second
     # variable keeps the iteration running past step 1.
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     n <- 800L; nocc <- 60L
     set.seed(7)
     x1 <- runif(n); x2 <- runif(n)
@@ -106,7 +106,7 @@ test_that("owlqn keeps sign constraints when the data opposes them", {
 })
 
 test_that("decreasing monotone gives nonincreasing response", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     n <- 400L
     set.seed(4)
     x <- runif(n, 0, 10)
@@ -120,7 +120,7 @@ test_that("decreasing monotone gives nonincreasing response", {
 })
 
 test_that("I-splines match splines2 when available", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_not_installed("splines2")
     env <- mk_env()
     K <- 5L

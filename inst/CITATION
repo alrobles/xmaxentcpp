@@ -1,4 +1,4 @@
-citHeader("To cite xmaxent in publications use (the last two entries describe the Maxent methods implemented in the package):")
+citHeader("To cite xmaxentcpp in publications use (the last two entries describe the Maxent methods implemented in the package):")
 
 year <- if (!is.null(meta$Date)) {
     sub("-.*$", "", meta$Date)
@@ -8,11 +8,11 @@ year <- if (!is.null(meta$Date)) {
 
 bibentry(
   bibtype  = "Manual",
-  title    = "xmaxent: Extended Maximum Entropy Species Distribution Modeling",
+  title    = "xmaxentcpp: Extended Maximum Entropy Species Distribution Modeling",
   author   = person("Angel", "Robles"),
   year     = year,
   note     = sprintf("R package version %s", meta$Version),
-  url      = "https://github.com/alrobles/xmaxent"
+  url      = "https://github.com/alrobles/xmaxentcpp"
 )
 
 bibentry(

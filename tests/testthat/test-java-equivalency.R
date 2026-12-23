@@ -24,7 +24,7 @@ make_tiny_model <- function() {
 # ---------------------------------------------------------------------------
 
 test_that("raw_java is capped at 1.0 for in-range values", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     model <- make_tiny_model()
     info  <- maxent_featured_space_info(model)
@@ -45,7 +45,7 @@ test_that("raw_java is capped at 1.0 for in-range values", {
 })
 
 test_that("extreme out-of-range env values produce the same raw_java as the training max boundary", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     model <- make_tiny_model()
 
@@ -74,7 +74,7 @@ test_that("extreme out-of-range env values produce the same raw_java as the trai
 # ---------------------------------------------------------------------------
 
 test_that("LinearFeature eval_from_env clamps out-of-range values to [0,1]", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     model <- make_tiny_model()
 
@@ -107,7 +107,7 @@ test_that("LinearFeature eval_from_env clamps out-of-range values to [0,1]", {
 })
 
 test_that("cloglog_java stays in [0,1] for extreme env values", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     model <- make_tiny_model()
 
@@ -127,7 +127,7 @@ test_that("cloglog_java stays in [0,1] for extreme env values", {
 # ---------------------------------------------------------------------------
 
 test_that("ThresholdFeature returns 1.0 when value equals threshold", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     vals <- c(3.0, 5.0, 7.0)
     f    <- maxent_threshold_feature(vals, "thresh", threshold = 5.0)
@@ -138,7 +138,7 @@ test_that("ThresholdFeature returns 1.0 when value equals threshold", {
 })
 
 test_that("ThresholdFeature returns 0.0 for value strictly below threshold", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     vals <- c(4.9, 5.0, 5.1)
     f    <- maxent_threshold_feature(vals, "thresh2", threshold = 5.0)
@@ -153,7 +153,7 @@ test_that("ThresholdFeature returns 0.0 for value strictly below threshold", {
 # ---------------------------------------------------------------------------
 
 test_that("read_lambdas restores entropy matching the trained model", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     model <- make_tiny_model()
 
@@ -184,7 +184,7 @@ test_that("read_lambdas restores entropy matching the trained model", {
 })
 
 test_that("predictions from read_lambdas model match original", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     model <- make_tiny_model()
 

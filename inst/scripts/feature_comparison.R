@@ -113,7 +113,7 @@ if (!nzchar(Sys.getenv("OMP_NUM_THREADS"))) {
     }
 }
 
-suppressPackageStartupMessages(library(xmaxent))
+suppressPackageStartupMessages(library(xmaxentcpp))
 
 N_BG   <- 20000L
 N_TEST <- 5000L
@@ -197,9 +197,9 @@ sim_data <- function(seed) {
 # 73 Abeillia abeillei points (as in the maxent_path() example).
 real_data <- function() {
     r <- terra::unwrap(readRDS(system.file(
-        "extdata", "stack_1_12_crop.rds", package = "xmaxent")))
+        "extdata", "stack_1_12_crop.rds", package = "xmaxentcpp")))
     env <- new.env(parent = emptyenv())
-    utils::data("example_occ_df", package = "xmaxent", envir = env)
+    utils::data("example_occ_df", package = "xmaxentcpp", envir = env)
     occ_df <- env$example_occ_df
     vals <- terra::values(r)
     keep <- complete.cases(vals)

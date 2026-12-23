@@ -1,5 +1,5 @@
 test_that("Percent contribution returns correct structure", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     # Create a simple model
     dim <- maxent_dimension(nrows = 3, ncols = 3, xll = 0, yll = 0, cellsize = 1)
@@ -35,7 +35,7 @@ test_that("Percent contribution returns correct structure", {
 })
 
 test_that("Percent contribution handles prefix-colliding names (bio1/bio12)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     # bio12 starts with "bio1" — old prefix-matching assigned all bio12
     # features to bio1, resulting in 0% for bio12.
@@ -58,7 +58,7 @@ test_that("Percent contribution handles prefix-colliding names (bio1/bio12)", {
 })
 
 test_that("Clamping works correctly via R wrapper", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     dim <- maxent_dimension(nrows = 1, ncols = 3, xll = 0, yll = 0, cellsize = 1)
     g0 <- maxent_grid(dim, "temp")
@@ -86,7 +86,7 @@ test_that("Clamping works correctly via R wrapper", {
 })
 
 test_that("Variable ranges are computed correctly", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     dim <- maxent_dimension(nrows = 2, ncols = 2, xll = 0, yll = 0, cellsize = 1)
     g0 <- maxent_grid(dim, "temp")
@@ -103,7 +103,7 @@ test_that("Variable ranges are computed correctly", {
 })
 
 test_that("MESS range detects novel environments", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     dim <- maxent_dimension(nrows = 1, ncols = 3, xll = 0, yll = 0, cellsize = 1)
     g0 <- maxent_grid(dim, "temp")
@@ -123,7 +123,7 @@ test_that("MESS range detects novel environments", {
 })
 
 test_that("MESS with full reference values works", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     dim <- maxent_dimension(nrows = 1, ncols = 2, xll = 0, yll = 0, cellsize = 1)
     g0 <- maxent_grid(dim, "temp")
@@ -140,7 +140,7 @@ test_that("MESS with full reference values works", {
 })
 
 test_that("Response curve returns correct structure", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     dim <- maxent_dimension(nrows = 3, ncols = 3, xll = 0, yll = 0, cellsize = 1)
     g0 <- maxent_grid(dim, "env0")
@@ -177,7 +177,7 @@ test_that("Response curve returns correct structure", {
 })
 
 test_that("Projection works with multi-type features (quadratic + hinge)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     dim <- maxent_dimension(nrows = 3, ncols = 3, xll = 0, yll = 0, cellsize = 1)
     g0 <- maxent_grid(dim, "env0")
@@ -218,7 +218,7 @@ test_that("Projection works with multi-type features (quadratic + hinge)", {
 })
 
 test_that("extract_predictions_raw works with multi-type features", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     dim <- maxent_dimension(nrows = 3, ncols = 3, xll = 0, yll = 0, cellsize = 1)
     g0 <- maxent_grid(dim, "env0")
@@ -251,7 +251,7 @@ test_that("extract_predictions_raw works with multi-type features", {
 })
 
 test_that("Response curve works with multi-type features", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     dim <- maxent_dimension(nrows = 3, ncols = 3, xll = 0, yll = 0, cellsize = 1)
     g0 <- maxent_grid(dim, "env0")

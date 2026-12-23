@@ -73,7 +73,7 @@ C++ optimizer.
 No temporary `.asc` files, no SWD exports, no disk round-trips:
 
 ```r
-library(xmaxent)
+library(xmaxentcpp)
 library(terra)
 
 env <- rast("bioclim_stack.tif")

@@ -1,6 +1,6 @@
-Package: xmaxent
+Package: xmaxentcpp
 Type: Package
-Title: Extended Maximum Entropy Species Distribution Modeling
+Title: Extended Maximum Entropy Species Distribution Modeling ('C++' Implementation)
 Version: 0.1.0
 Authors@R: c(
     person("Angel", "Robles", role = c("aut", "cre", "cph"),
@@ -21,12 +21,12 @@ Description: 'C++' implementation of Maximum Entropy (Maxent) species distributi
     diagnostics including Area Under the ROC Curve (AUC), variable importance,
     response curves, and Multivariate Environmental Similarity Surfaces (MESS)
     maps.
-    'xmaxent' extends the faithful 'C++' port 'maxentcpp' with
+    'xmaxentcpp' extends the faithful 'C++' port 'maxentcpp' with
     alternative optimizers, feature classes and likelihood-based model
     comparison.
-URL: https://github.com/alrobles/xmaxent,
-    https://alrobles.github.io/xmaxent/
-BugReports: https://github.com/alrobles/xmaxent/issues
+URL: https://github.com/alrobles/xmaxentcpp,
+    https://alrobles.github.io/xmaxentcpp/
+BugReports: https://github.com/alrobles/xmaxentcpp/issues
 License: GPL (>= 3)
 Depends: R (>= 3.5.0)
 Imports:
@@ -51,3 +51,4 @@ LazyData: true
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.0
 Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.1

@@ -1,7 +1,7 @@
 # Tests for jackknife variable importance
 
 test_that("maxent_jackknife returns expected structure", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     set.seed(42)
     n <- 200
@@ -40,7 +40,7 @@ test_that("maxent_jackknife validates input", {
 })
 
 test_that("maxent_jackknife with categorical variable", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     set.seed(42)
     n <- 200

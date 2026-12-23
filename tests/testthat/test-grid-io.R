@@ -1,5 +1,5 @@
 test_that("Layer can be created and queried", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     l <- maxent_layer("bio1", "Continuous")
     info <- maxent_layer_info(l)
@@ -9,7 +9,7 @@ test_that("Layer can be created and queried", {
 })
 
 test_that("Layer type is case-insensitive", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     l <- maxent_layer("mask", "MASK")
     expect_equal(maxent_layer_info(l)$type, "Mask")
@@ -19,7 +19,7 @@ test_that("Layer type is case-insensitive", {
 })
 
 test_that("layer_name_from_path strips path and extension", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     expect_equal(maxent_layer_name("/data/bio1.asc"), "bio1")
     expect_equal(maxent_layer_name("temperature.tif"), "temperature")
@@ -27,7 +27,7 @@ test_that("layer_name_from_path strips path and extension", {
 })
 
 test_that("ASC round-trip: write then read", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     # Create a small grid from a matrix
     mat <- matrix(c(1.0, 2.0, 3.0,
@@ -56,7 +56,7 @@ test_that("ASC round-trip: write then read", {
 })
 
 test_that("read_grid auto-detects .asc format", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     mat <- matrix(c(10, 20, 30, 40), nrow = 2)
     g <- maxent_grid_from_matrix(mat, xll = -118, yll = 34,
@@ -73,7 +73,7 @@ test_that("read_grid auto-detects .asc format", {
 })
 
 test_that("CSV reader reads headers and records", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     tmp <- tempfile(fileext = ".csv")
     on.exit(unlink(tmp), add = TRUE)
@@ -99,7 +99,7 @@ test_that("CSV reader reads headers and records", {
 })
 
 test_that("CSV read_double_column returns correct values", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     tmp <- tempfile(fileext = ".csv")
     on.exit(unlink(tmp), add = TRUE)
@@ -117,7 +117,7 @@ test_that("CSV read_double_column returns correct values", {
 })
 
 test_that("Grid from matrix and back preserves values", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- matrix(runif(20), nrow = 4, ncol = 5)
     m[2, 3] <- NA  # one nodata cell
@@ -139,7 +139,7 @@ test_that("Grid from matrix and back preserves values", {
 })
 
 test_that("grid_float_info returns correct metadata", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m    <- matrix(1:12, nrow = 3, ncol = 4)
     g    <- maxent_grid_from_matrix(m, xll = 0, yll = 0,
@@ -155,7 +155,7 @@ test_that("grid_float_info returns correct metadata", {
 })
 
 test_that("CSV writer writes string and numeric values", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     tmp <- tempfile(fileext = ".csv")
     on.exit(unlink(tmp), add = TRUE)
@@ -186,7 +186,7 @@ test_that("CSV writer writes string and numeric values", {
 })
 
 test_that("CSV writer round-trip preserves numeric precision", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     tmp <- tempfile(fileext = ".csv")
     on.exit(unlink(tmp), add = TRUE)
@@ -211,7 +211,7 @@ test_that("CSV writer round-trip preserves numeric precision", {
 })
 
 test_that("CSV writer append mode adds rows to existing file", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     tmp <- tempfile(fileext = ".csv")
     on.exit(unlink(tmp), add = TRUE)

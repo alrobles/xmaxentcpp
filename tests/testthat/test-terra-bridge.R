@@ -1,6 +1,6 @@
 library(testthat)
 test_that("maxent_grid_from_terra creates grid from SpatRaster", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_proj()
 
     library(terra)
@@ -25,7 +25,7 @@ test_that("maxent_grid_from_terra creates grid from SpatRaster", {
 })
 
 test_that("maxent_grid_to_terra creates SpatRaster from grid", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_proj()
 
     library(terra)
@@ -59,7 +59,7 @@ test_that("maxent_grid_to_terra creates SpatRaster from grid", {
 })
 
 test_that("terra round-trip preserves values", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_proj()
 
     library(terra)
@@ -93,7 +93,7 @@ test_that("terra round-trip preserves values", {
 })
 
 test_that("maxent_grid_from_terra rejects multi-layer raster", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_terra()
 
     library(terra)
@@ -106,14 +106,14 @@ test_that("maxent_grid_from_terra rejects multi-layer raster", {
 })
 
 test_that("maxent_grid_from_terra rejects non-SpatRaster", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     expect_error(maxent_grid_from_terra(matrix(1:4, 2, 2)),
                  "SpatRaster")
 })
 
 test_that("grid round-trip preserves the source raster CRS", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_proj()
     library(terra)
 
@@ -133,7 +133,7 @@ test_that("grid round-trip preserves the source raster CRS", {
 })
 
 test_that("factor raster layers are rejected unless opted in", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_terra()
     library(terra)
 
@@ -157,7 +157,7 @@ test_that("factor raster layers are rejected unless opted in", {
 })
 
 test_that("occurrence coordinates outside the raster extent are flagged", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_no_terra()
     library(terra)
 

@@ -71,4 +71,6 @@ plot(curve$value, curve$prediction, type = "l")
 }
 \seealso{
 \code{\link{maxent_response_curve_fixed}}
+
+\code{\link{maxent_response_curve_fixed}}
 }

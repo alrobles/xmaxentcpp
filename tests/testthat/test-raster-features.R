@@ -94,7 +94,7 @@ build_monotone_rast <- function(n_rows = 30L, n_cols = 10L) {
     c(r1, r2)
 }
 
-meta_of <- function(fs) xmaxent:::maxent_feature_meta_cpp(fs)
+meta_of <- function(fs) xmaxentcpp:::maxent_feature_meta_cpp(fs)
 
 # Forward smooth hinges are typed "smooth_hinge", reverse ones
 # "reverse_smooth_hinge"; both belong to the "smooth_hinge" feature class.

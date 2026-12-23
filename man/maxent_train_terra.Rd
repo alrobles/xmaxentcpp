@@ -39,7 +39,7 @@ of 1-based raster cell indices.}
 
 \item{feature_types}{Feature type set passed to feature generation.  Any
 subset of \code{c("linear", "quadratic", "product", "threshold",
-"hinge", "smooth_hinge", "ispline", "bspline", "nspline")}.}
+  "hinge", "smooth_hinge", "ispline", "bspline", "nspline")}.}
 
 \item{n_thresholds}{Number of threshold knots.}
 

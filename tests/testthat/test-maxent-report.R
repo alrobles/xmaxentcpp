@@ -1,7 +1,7 @@
 ## ---- Console Results Print --------------------------------------------------
 
 .make_print_test_model <- function() {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     dim_obj <- maxent_dimension(nrows = 4, ncols = 4, xll = 0, yll = 0,
                                 cellsize = 1)
     g0 <- maxent_grid(dim_obj, "env0")
@@ -34,7 +34,7 @@
 }
 
 test_that("maxent_print_results returns invisibly with correct structure", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     m <- .make_print_test_model()
 
     pres_preds <- maxent_extract_predictions_raw(
@@ -69,7 +69,7 @@ test_that("maxent_print_results returns invisibly with correct structure", {
 })
 
 test_that("maxent_print_results outputs expected lines to console", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     m <- .make_print_test_model()
 
     pres_preds <- maxent_extract_predictions_raw(
@@ -108,7 +108,7 @@ test_that("maxent_print_results outputs expected lines to console", {
 })
 
 test_that("maxent_print_results reports test AUC when test_eval_result provided", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     m <- .make_print_test_model()
 
     pres_preds <- maxent_extract_predictions_raw(

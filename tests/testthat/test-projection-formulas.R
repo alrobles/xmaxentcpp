@@ -25,7 +25,7 @@ make_projection_model <- function() {
 }
 
 test_that("cloglog projection values are in [0, 1]", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- make_projection_model()
 
@@ -36,7 +36,7 @@ test_that("cloglog projection values are in [0, 1]", {
 })
 
 test_that("logistic projection values are in [0, 1]", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- make_projection_model()
 
@@ -47,7 +47,7 @@ test_that("logistic projection values are in [0, 1]", {
 })
 
 test_that("cloglog and logistic values are in [0, 1] and increase with raw", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- make_projection_model()
 
@@ -73,7 +73,7 @@ test_that("cloglog and logistic values are in [0, 1] and increase with raw", {
 # ============================================================================
 
 test_that("cloglog_java matches 1 - exp(-exp(H) * raw_java)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- make_projection_model()
 
@@ -92,7 +92,7 @@ test_that("cloglog_java matches 1 - exp(-exp(H) * raw_java)", {
 })
 
 test_that("logistic_java matches (exp(H)*raw_java) / (1 + exp(H)*raw_java)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- make_projection_model()
 
@@ -112,7 +112,7 @@ test_that("logistic_java matches (exp(H)*raw_java) / (1 + exp(H)*raw_java)", {
 })
 
 test_that("extract_predictions_raw_java == project_raw_java sampled at points", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- make_projection_model()
 
@@ -135,7 +135,7 @@ test_that("extract_predictions_raw_java == project_raw_java sampled at points", 
 })
 
 test_that("extract_predictions_cloglog_java matches formula", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- make_projection_model()
 
@@ -155,7 +155,7 @@ test_that("extract_predictions_cloglog_java matches formula", {
 })
 
 test_that("extract_predictions_logistic_java matches formula", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- make_projection_model()
 
@@ -176,7 +176,7 @@ test_that("extract_predictions_logistic_java matches formula", {
 })
 
 test_that("projection validates training variable identity", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- make_projection_model()
 
@@ -201,14 +201,14 @@ test_that("projection validates training variable identity", {
 })
 
 test_that("fit exposes frozen env_variables and per-feature var_name", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     m <- make_projection_model()
     fit <- maxent_fit(m$model, max_iter = 50L, optimizer = "newton")
 
     expect_equal(fit$env_variables, c("env0", "env1"))
 
-    meta <- xmaxent:::maxent_feature_meta_cpp(m$model)
+    meta <- xmaxentcpp:::maxent_feature_meta_cpp(m$model)
     expect_true("var_name" %in% names(meta))
     expect_true(all(meta$var_name %in% c("env0", "env1")))
     expect_equal(meta$var_name, ifelse(meta$var_index == 0L, "env0", "env1"))

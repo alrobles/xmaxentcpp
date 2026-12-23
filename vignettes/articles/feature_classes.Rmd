@@ -187,7 +187,7 @@ The table below is read from the study artifact, `inst/extdata/feature_compariso
 (5 seeds per feature set; the study is *not* re-run here):
 
 ```{r, message = FALSE}
-rds <- system.file("extdata", "feature_comparison.rds", package = "xmaxent")
+rds <- system.file("extdata", "feature_comparison.rds", package = "xmaxentcpp")
 cmp <- readRDS(rds)
 sim <- cmp[cmp$dataset == "sim", ]
 real <- cmp[cmp$dataset == "real", ]
@@ -494,7 +494,7 @@ intensity (the Maxent sampling assumption), two correlated variables — with a
 linear, a quadratic and a smooth-hinge basis:
 
 ```{r, live-example}
-library(xmaxent)
+library(xmaxentcpp)
 
 set.seed(2024)
 n_bg  <- 2000L

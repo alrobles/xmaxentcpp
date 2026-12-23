@@ -1,5 +1,5 @@
 test_that("FeaturedSpace can be created from features", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     n   <- 100L
     env <- seq(0, 1, length.out = n)
@@ -13,7 +13,7 @@ test_that("FeaturedSpace can be created from features", {
 })
 
 test_that("FeaturedSpace retains feature pointers after garbage collection", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     n <- 50L
     idx <- as.integer(40:49)
@@ -31,7 +31,7 @@ test_that("FeaturedSpace retains feature pointers after garbage collection", {
 })
 
 test_that("Initial distribution is uniform (all lambdas = 0)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     n   <- 100L
     env <- seq(0, 1, length.out = n)
@@ -49,7 +49,7 @@ test_that("Initial distribution is uniform (all lambdas = 0)", {
 })
 
 test_that("Model weights sum to ~1.0", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     n   <- 50L
     env1 <- runif(n)
@@ -66,7 +66,7 @@ test_that("Model weights sum to ~1.0", {
 })
 
 test_that("Entropy is non-negative and bounded by log(n)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     n   <- 100L
     env <- seq(0, 1, length.out = n)
@@ -84,7 +84,7 @@ test_that("Entropy is non-negative and bounded by log(n)", {
 })
 
 test_that("Training reduces loss", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     set.seed(42)
     n    <- 100L
@@ -111,7 +111,7 @@ test_that("Training reduces loss", {
 })
 
 test_that("Loss is finite after training", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     n   <- 80L
     env <- seq(0, 1, length.out = n)
@@ -126,7 +126,7 @@ test_that("Loss is finite after training", {
 })
 
 test_that("Prediction returns a numeric vector", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     n   <- 50L
     env <- seq(0, 1, length.out = n)
@@ -146,7 +146,7 @@ test_that("Prediction returns a numeric vector", {
 })
 
 test_that("Lambda save/load round-trip preserves values", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     n    <- 80L
     env1 <- seq(0, 1, length.out = n)
@@ -185,7 +185,7 @@ test_that("Lambda save/load round-trip preserves values", {
 })
 
 test_that("maxent_space_info returns correct structure", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     n   <- 60L
     env <- seq(0, 1, length.out = n)
@@ -203,7 +203,7 @@ test_that("maxent_space_info returns correct structure", {
 })
 
 test_that("Multi-feature training works", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     set.seed(123)
     n    <- 100L
@@ -225,7 +225,7 @@ test_that("Multi-feature training works", {
 })
 
 test_that("maxent_extract_lambdas returns a named numeric vector", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     set.seed(42)
     n    <- 100L
@@ -251,7 +251,7 @@ test_that("maxent_extract_lambdas returns a named numeric vector", {
 })
 
 test_that("maxent_extract_lambdas errors on invalid input", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     expect_error(maxent_extract_lambdas(list()), "'run_result' must be")
     expect_error(maxent_extract_lambdas(42),     "'run_result' must be")
@@ -262,7 +262,7 @@ test_that("maxent_extract_lambdas errors on invalid input", {
 # =========================================================================
 
 test_that("Uniform bias weights match no-bias result", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     n   <- 100L
     env <- seq(0, 1, length.out = n)
@@ -286,7 +286,7 @@ test_that("Uniform bias weights match no-bias result", {
 })
 
 test_that("Bias weights change density distribution", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     n   <- 100L
     env <- seq(0, 1, length.out = n)
@@ -312,7 +312,7 @@ test_that("Bias weights change density distribution", {
 })
 
 test_that("Bias weights affect training results", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     n   <- 100L
     env <- seq(0, 1, length.out = n)
@@ -337,7 +337,7 @@ test_that("Bias weights affect training results", {
 })
 
 test_that("NULL bias_weights produces unbiased model", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     n   <- 50L
     env <- seq(0, 1, length.out = n)

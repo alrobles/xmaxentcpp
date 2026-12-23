@@ -1,7 +1,7 @@
 # Tests for cross-validation and replicate runs
 
 test_that("maxent_cross_validate returns expected structure", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     set.seed(42)
     n <- 200
@@ -59,7 +59,7 @@ test_that("maxent_cross_validate validates input", {
 })
 
 test_that("maxent_replicate bootstrap returns expected structure", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     set.seed(42)
     n <- 200
@@ -88,7 +88,7 @@ test_that("maxent_replicate bootstrap returns expected structure", {
 })
 
 test_that("maxent_replicate subsample uses 75% of occurrences", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     set.seed(42)
     n <- 200
@@ -114,7 +114,7 @@ test_that("maxent_replicate validates input", {
 })
 
 test_that("maxent_cross_validate is reproducible with same seed", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     set.seed(42)
     n <- 100
@@ -132,7 +132,7 @@ test_that("maxent_cross_validate is reproducible with same seed", {
 })
 
 test_that("maxent_cross_validate reports held-out scores", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     set.seed(7)
     n <- 300
@@ -164,7 +164,7 @@ test_that("maxent_cross_validate reports held-out scores", {
 })
 
 test_that("maxent_cross_validate accepts supplied folds (spatial CV)", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     set.seed(11)
     n <- 300

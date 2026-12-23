@@ -1,5 +1,5 @@
 test_that("GridDimension creation works", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     dim <- create_grid_dimension(100, 100, -120.0, 35.0, 0.1)
     expect_true(!is.null(dim))
@@ -14,7 +14,7 @@ test_that("GridDimension creation works", {
 })
 
 test_that("Coordinate conversion works", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     dim <- create_grid_dimension(100, 100, -120.0, 35.0, 0.1)
     rc <- coords_to_rowcol(dim, -119.5, 36.0)
@@ -25,7 +25,7 @@ test_that("Coordinate conversion works", {
 })
 
 test_that("Sample creation works", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     sample <- create_sample(0, 50, 50, 36.5, -118.5, "test")
     expect_true(!is.null(sample))
@@ -40,7 +40,7 @@ test_that("Sample creation works", {
 })
 
 test_that("Sample features work", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     sample <- create_sample(0, 50, 50, 36.5, -118.5, "test")
 
@@ -59,7 +59,7 @@ test_that("Sample features work", {
 })
 
 test_that("Grid creation and manipulation work", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     dim <- create_grid_dimension(10, 10, -120.0, 35.0, 0.1)
     grid <- create_grid_float(dim, "test_grid", -9999.0)
@@ -76,7 +76,7 @@ test_that("Grid creation and manipulation work", {
 })
 
 test_that("Grid matrix conversion works", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     dim <- create_grid_dimension(5, 5, -120.0, 35.0, 0.1)
     grid <- create_grid_float(dim, "test_grid")
@@ -95,7 +95,7 @@ test_that("Grid matrix conversion works", {
 })
 
 test_that("High-level R functions work", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     # Create dimension
     dim <- maxent_dimension(20, 20, -120, 35, 0.1)

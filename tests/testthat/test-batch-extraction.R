@@ -14,7 +14,7 @@ make_test_grid <- function() {
 }
 
 test_that("grid_get_values_batch matches grid_get_value for valid cells", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     g <- make_test_grid()
     rows <- as.integer(c(0, 0, 1, 2))
@@ -30,7 +30,7 @@ test_that("grid_get_values_batch matches grid_get_value for valid cells", {
 })
 
 test_that("grid_get_values_batch returns NA for NODATA cells", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     dim <- maxent_dimension(nrows = 2, ncols = 2, xll = 0, yll = 0, cellsize = 1)
     g <- maxent_grid(dim, "nodata_test")
@@ -47,7 +47,7 @@ test_that("grid_get_values_batch returns NA for NODATA cells", {
 })
 
 test_that("grid_get_values_batch errors on mismatched rows/cols lengths", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     g <- make_test_grid()
     expect_error(
@@ -57,7 +57,7 @@ test_that("grid_get_values_batch errors on mismatched rows/cols lengths", {
 })
 
 test_that("grid_get_values_batch errors on out-of-bounds indices", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     g <- make_test_grid()   # 3x3 grid, valid rows/cols: 0..2
     expect_error(
@@ -71,7 +71,7 @@ test_that("grid_get_values_batch errors on out-of-bounds indices", {
 })
 
 test_that("grid_get_values_batch handles an empty index vector", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     g <- make_test_grid()
     result <- grid_get_values_batch(g, integer(0), integer(0))

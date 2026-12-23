@@ -57,4 +57,6 @@ transform, matching the output of Java Maxent and \pkg{dismo}:
 }
 \seealso{
 \code{\link{maxent_response_curve}}
+
+\code{\link{maxent_response_curve}}
 }

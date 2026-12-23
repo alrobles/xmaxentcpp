@@ -20,12 +20,12 @@ make_test_fs <- function(n = 200L, n_occ = 20L,
 }
 
 test_that("maxent_available_optimizers returns both backends", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     expect_equal(maxent_available_optimizers(), c("sequential", "owlqn", "newton"))
 })
 
 test_that("maxent_fit default is bit-identical to maxent_sequential_fit", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     fs1 <- make_test_fs()
     fs2 <- make_test_fs()
@@ -40,7 +40,7 @@ test_that("maxent_fit default is bit-identical to maxent_sequential_fit", {
 })
 
 test_that("owlqn reaches the sequential optimum on synthetic data", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     # Tight sequential reference
     fs_seq <- make_test_fs()
@@ -57,7 +57,7 @@ test_that("owlqn reaches the sequential optimum on synthetic data", {
 })
 
 test_that("newton reaches the sequential optimum on synthetic data", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     fs_seq <- make_test_fs()
     r_seq <- maxent_sequential_fit(fs_seq,
@@ -75,7 +75,7 @@ test_that("newton reaches the sequential optimum on synthetic data", {
 })
 
 test_that("optimize result exposes optimizer bookkeeping fields", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     fs <- make_test_fs()
     r  <- maxent_fit(fs, optimizer = "owlqn")
@@ -88,25 +88,25 @@ test_that("optimize result exposes optimizer bookkeeping fields", {
 })
 
 test_that("maxent_fit errors on an unknown optimizer", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     fs <- make_test_fs()
     expect_error(maxent_fit(fs, optimizer = "bogus"))
 })
 
 test_that("maxent_run(optimizer = 'newton') runs end to end", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_not_installed("terra")
     skip_if_not(exists("unwrap", envir = asNamespace("terra")),
                 "terra::unwrap not available")
 
     stack_path      <- system.file("extdata", "stack_1_12_crop.rds",
-                                   package = "xmaxent")
+                                   package = "xmaxentcpp")
     example_rasters <- terra::unwrap(readRDS(stack_path))
     grids <- list(
         bio1  = maxent_grid_from_terra(example_rasters[[1]]),
         bio12 = maxent_grid_from_terra(example_rasters[[2]])
     )
-    data(example_occ_df)
+    data(example_occ_df, package = "xmaxentcpp")
 
     out <- tempfile("xmaxent_newton_run_")
     res <- maxent_run(

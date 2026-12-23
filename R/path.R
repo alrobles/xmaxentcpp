@@ -75,8 +75,8 @@
 #' # linear + quadratic + hinge features; four betas keep this quick.
 #' library(terra)
 #' r <- unwrap(readRDS(system.file("extdata", "stack_1_12_crop.rds",
-#'                                 package = "xmaxent")))
-#' data(example_occ_df)
+#'                                 package = "xmaxentcpp")))
+#' data(example_occ_df, package = "xmaxentcpp")
 #' vals  <- values(r)
 #' keep  <- complete.cases(vals)
 #' V     <- vals[keep, , drop = FALSE]

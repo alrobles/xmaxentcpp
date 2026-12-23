@@ -1,7 +1,7 @@
 # Tests for categorical variable support (BinaryFeature)
 
 test_that("BinaryFeature creation and evaluation work", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     vals <- c(1, 2, 3, 1, 2)
     f <- maxent_binary_feature(vals, "(landcover=1)", target = 1)
@@ -16,7 +16,7 @@ test_that("BinaryFeature creation and evaluation work", {
 })
 
 test_that("BinaryFeature info reports binary type", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     vals <- c(1, 2, 3)
     f <- maxent_binary_feature(vals, "(cat=2)", target = 2)
@@ -27,7 +27,7 @@ test_that("BinaryFeature info reports binary type", {
 })
 
 test_that("generate_features with categorical creates binary indicators", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     env <- list(
         temp     = c(15, 20, 25, 18, 22, 30, 10, 12, 28, 17),
@@ -59,7 +59,7 @@ test_that("generate_features with categorical creates binary indicators", {
 })
 
 test_that("categorical parameter validates names", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     env <- list(temp = c(1, 2, 3), precip = c(4, 5, 6))
     expect_error(
@@ -69,7 +69,7 @@ test_that("categorical parameter validates names", {
 })
 
 test_that("all-categorical environment produces only binary features", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
 
     env <- list(
         soil = c(1, 2, 3, 1, 2),

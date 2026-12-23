@@ -1,6 +1,6 @@
 ## Helpers reuse the same minimal model builder as test-maxent-outputs.R
 .make_plot_test_model <- function() {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     dim_obj <- maxent_dimension(nrows = 4, ncols = 4, xll = 0, yll = 0,
                                 cellsize = 1)
     g0 <- maxent_grid(dim_obj, "env0")
@@ -31,7 +31,7 @@
 ## ---- Response Curve PNGs ----------------------------------------------------
 
 test_that("maxent_plot_response_curves creates full and thumbnail PNGs", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     m       <- .make_plot_test_model()
     out_dir <- file.path(tempdir(), "test_rc_plots")
     on.exit(unlink(out_dir, recursive = TRUE), add = TRUE)
@@ -51,7 +51,7 @@ test_that("maxent_plot_response_curves creates full and thumbnail PNGs", {
 })
 
 test_that("maxent_plot_response_curves thumbnail dimensions are ~210x140", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     skip_if_not_installed("png")
 
     m       <- .make_plot_test_model()
@@ -74,7 +74,7 @@ test_that("maxent_plot_response_curves thumbnail dimensions are ~210x140", {
 })
 
 test_that("maxent_plot_response_curves write_dat creates .dat files", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     m       <- .make_plot_test_model()
     out_dir <- file.path(tempdir(), "test_rc_dat")
     on.exit(unlink(out_dir, recursive = TRUE), add = TRUE)
@@ -94,7 +94,7 @@ test_that("maxent_plot_response_curves write_dat creates .dat files", {
 })
 
 test_that("maxent_plot_response_curves var_indices subset works", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     m       <- .make_plot_test_model()
     out_dir <- file.path(tempdir(), "test_rc_subset")
     on.exit(unlink(out_dir, recursive = TRUE), add = TRUE)
@@ -113,7 +113,7 @@ test_that("maxent_plot_response_curves var_indices subset works", {
 ## ---- Variable Importance Plot -----------------------------------------------
 
 test_that("maxent_plot_variable_importance creates a valid PNG", {
-    skip_if_not_installed("xmaxent")
+    skip_if_not_installed("xmaxentcpp")
     m       <- .make_plot_test_model()
     contrib <- maxent_percent_contribution(m$model, c("env0", "env1"))
     perm_ip <- maxent_permutation_importance(

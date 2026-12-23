@@ -10,12 +10,12 @@ splines and grouped penalties are opt-in.
 From an R session with a C++17 toolchain:
 
 ```r
-remotes::install_github("alrobles/xmaxent", ref = "v0.1.0")
+remotes::install_github("alrobles/xmaxentcpp", ref = "v0.1.0")
 ```
 
 ## From a known niche to a wild species
 
-The [recovery tutorial](https://alrobles.github.io/xmaxent/articles/species-recovery.html)
+The [recovery tutorial](https://alrobles.github.io/xmaxentcpp/articles/species-recovery.html)
 simulates a niche, samples records, compares the fitted and true maps,
 and profiles a coefficient. It then fits an emerald-chinned hummingbird
 from the bundled data and tests predictions in held-out geographic blocks.
@@ -23,7 +23,7 @@ The [executable article source](vignettes/articles/species-recovery.Rmd)
 is also included in the repository.
 
 ```r
-library(xmaxent)
+library(xmaxentcpp)
 habitat <- terra::rast(nrows = 10, ncols = 10, vals = rep(1:10, each = 10))
 names(habitat) <- "temp"
 set.seed(180)

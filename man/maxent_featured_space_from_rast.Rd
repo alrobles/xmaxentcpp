@@ -31,7 +31,7 @@ occurrence \code{data.frame}s into these indices.}
 
 \item{feature_types}{Character vector of feature types to generate.
 Any subset of \code{c("linear", "quadratic", "product", "threshold",
-"hinge", "smooth_hinge", "ispline", "bspline", "nspline")}. Defaults to
+  "hinge", "smooth_hinge", "ispline", "bspline", "nspline")}. Defaults to
 the five original types.}
 
 \item{n_thresholds}{Integer; number of threshold knots per variable.}

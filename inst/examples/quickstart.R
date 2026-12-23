@@ -7,15 +7,15 @@
 ## Run from the package root:
 ##   Rscript inst/examples/quickstart.R
 ## or, after installing the package:
-##   source(system.file("examples", "quickstart.R", package = "xmaxent"))
+##   source(system.file("examples", "quickstart.R", package = "xmaxentcpp"))
 
-library(xmaxent)
+library(xmaxentcpp)
 library(terra)
 
 ## ---- 1. Load environmental layers ------------------------------------------
 
 stack_path      <- system.file("extdata", "stack_1_12_crop.rds",
-                               package = "xmaxent")
+                               package = "xmaxentcpp")
 example_rasters <- terra::unwrap(readRDS(stack_path))
 bio1            <- example_rasters[[1]]
 bio12           <- example_rasters[[2]]
@@ -29,7 +29,7 @@ print(maxent_grid_info(g_bio1))
 
 ## ---- 2. Prepare occurrence data --------------------------------------------
 
-data(example_occ_df)        # columns: species, long, lat
+data(example_occ_df, package = "xmaxentcpp")        # columns: species, long, lat
 occ_df <- example_occ_df
 
 # Build a GridDimension that matches the environmental layers
@@ -63,10 +63,10 @@ n_total  <- length(all_rows)
 sample_indices <- seq(length(bg$rows), n_total - 1L)
 
 # grid_get_values_batch is an internal Rcpp helper (not in the public
-# maxent_* surface).  Use xmaxent::: to reach it from this example
+# maxent_* surface).  Use xmaxentcpp::: to reach it from this example
 # script.
-bio1_vals  <- xmaxent:::grid_get_values_batch(g_bio1,  all_rows, all_cols)
-bio12_vals <- xmaxent:::grid_get_values_batch(g_bio12, all_rows, all_cols)
+bio1_vals  <- xmaxentcpp:::grid_get_values_batch(g_bio1,  all_rows, all_cols)
+bio12_vals <- xmaxentcpp:::grid_get_values_batch(g_bio12, all_rows, all_cols)
 
 env_data <- list(bio1 = bio1_vals, bio12 = bio12_vals)
 
